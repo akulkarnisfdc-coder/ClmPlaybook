@@ -1,0 +1,191 @@
+{
+  "id": "fca",
+  "name": "FCA Compliance Playbook",
+  "description": "Financial Conduct Authority (FCA) compliance playbook for UK financial services contracts. Covers key regulatory requirements under FSMA 2000, MiFID II, and FCA Handbook.",
+  "version": "1.0.0",
+  "createdAt": "2025-01-01T00:00:00.000Z",
+  "updatedAt": "2025-01-01T00:00:00.000Z",
+  "isBuiltIn": true,
+  "clauses": [
+    {
+      "id": "fca_001",
+      "name": "Regulatory Status Disclosure",
+      "description": "The contract must disclose the FCA authorisation status of the regulated entity, including FCA registration number.",
+      "requirementText": "The contract must clearly state that the party providing regulated services is authorised and regulated by the Financial Conduct Authority (FCA), and must include or reference the FCA firm reference number (FRN). The regulated status must be clearly disclosed to the counterparty.",
+      "fallbackText": "[Company Name] is authorised and regulated by the Financial Conduct Authority. FCA firm reference number: [FRN]. Registered in England and Wales. [Company Name]'s FCA authorisation can be verified at https://register.fca.org.uk/.",
+      "severity": "critical",
+      "category": "regulatory",
+      "keywords": ["FCA", "Financial Conduct Authority", "authorised", "regulated", "firm reference", "FRN", "register", "authorisation"]
+    },
+    {
+      "id": "fca_002",
+      "name": "Client Categorisation",
+      "description": "The contract must specify the client's FCA categorisation as Retail Client, Professional Client, or Eligible Counterparty, as this determines the level of regulatory protection afforded.",
+      "requirementText": "The contract must specify the client categorisation under FCA rules: Retail Client, Professional Client, or Eligible Counterparty. The categorisation must be clearly stated, and if the client is categorised as Professional or Eligible Counterparty, the contract should note that this involves a lower level of regulatory protection than that afforded to Retail Clients.",
+      "fallbackText": "For the purposes of the FCA rules, you are categorised as a [Retail Client / Professional Client / Eligible Counterparty]. [If Professional or ECP: As a [Professional Client/Eligible Counterparty], you will receive a lower level of protection under the FCA regulatory system than that afforded to Retail Clients. You have the right to request re-categorisation as a Retail Client, but this may affect the services we can provide to you.]",
+      "severity": "critical",
+      "category": "regulatory",
+      "keywords": ["retail client", "professional client", "eligible counterparty", "categorisation", "categorization", "client classification", "regulatory protection"]
+    },
+    {
+      "id": "fca_003",
+      "name": "Best Execution",
+      "description": "Where applicable, the contract must reference the obligation to achieve best execution when executing client orders under MiFID II / FCA COBS 11.2.",
+      "requirementText": "Where the firm executes orders on behalf of clients, the contract must reference the obligation to take all sufficient steps to obtain the best possible result for clients when executing orders, taking into account price, costs, speed, likelihood of execution, size, nature and other relevant factors. The contract should reference or incorporate the firm's Best Execution Policy.",
+      "fallbackText": "We will take all sufficient steps to obtain the best possible result for you when executing your orders, in accordance with our Best Execution Policy. Our Best Execution Policy is available on request and sets out how we execute orders to achieve best execution. We will notify you of any material changes to our Best Execution Policy.",
+      "severity": "critical",
+      "category": "regulatory",
+      "keywords": ["best execution", "best possible result", "executing orders", "execution policy", "MiFID", "order execution"]
+    },
+    {
+      "id": "fca_004",
+      "name": "Conflicts of Interest",
+      "description": "The contract must address conflicts of interest disclosure and management in accordance with FCA SYSC 10 / COBS 6.1.",
+      "requirementText": "The contract must include provisions addressing conflicts of interest. It must either disclose material conflicts of interest or reference the firm's Conflicts of Interest Policy. The contract must explain how such conflicts are managed to ensure fair treatment of the client, and confirm that the firm maintains and operates effective arrangements to prevent conflicts from adversely affecting clients' interests.",
+      "fallbackText": "We maintain a Conflicts of Interest Policy which identifies conflicts of interest that may arise between us (including our affiliates, employees and other clients) and our obligations to you. Where we cannot manage a conflict of interest adequately, we will disclose the general nature and/or source of the conflict to you before undertaking business on your behalf. A summary of our Conflicts of Interest Policy is available on request.",
+      "severity": "major",
+      "category": "regulatory",
+      "keywords": ["conflicts of interest", "conflict", "conflicts policy", "SYSC", "material conflict", "management of conflicts"]
+    },
+    {
+      "id": "fca_005",
+      "name": "Inducements & Fee Transparency",
+      "description": "The contract must provide transparent disclosure of all fees, charges, commissions and any third-party payments (inducements) under FCA COBS 2.3 / 6.1.",
+      "requirementText": "The contract must clearly disclose all fees, charges and commissions payable by or to the firm. Any third-party payments (inducements) that the firm receives or pays in connection with services must be disclosed, including their nature and amount (or basis of calculation). The disclosure must be sufficient to enable the client to make an informed decision about the services.",
+      "fallbackText": "Our fees for the services described in this agreement are set out in Schedule [X]. We will disclose to you, in advance, all charges, commissions and fees applicable to the services. [Where applicable: We may receive payments from third parties in connection with the services provided to you. Details of any such payments, including their nature and amount, will be disclosed to you prior to the provision of the relevant service.]",
+      "severity": "major",
+      "category": "financial",
+      "keywords": ["fees", "charges", "commission", "inducement", "remuneration", "payment", "costs", "disclosure", "third party payment"]
+    },
+    {
+      "id": "fca_006",
+      "name": "Client Money Protection",
+      "description": "Where the firm holds client money, the contract must address CASS (Client Assets Sourcebook) compliance, including segregation of client funds.",
+      "requirementText": "If the firm holds or controls client money, the contract must comply with FCA CASS rules. It must state that client money is held in segregated accounts, separate from the firm's own funds. The contract should describe the client money protections in place, including that client money would be distributed to clients in the event of the firm's insolvency. The contract must reference the firm's Client Money and Assets policy.",
+      "fallbackText": "Any money we hold on your behalf will be held as client money in accordance with the FCA's Client Assets Sourcebook (CASS). Client money is held in segregated client bank accounts, separate from our own funds, with approved banks. In the event of our insolvency, client money held in these accounts would not be available to our general creditors and would be returned to clients. You consent to us pooling your client money with money belonging to other clients in a general client bank account.",
+      "severity": "critical",
+      "category": "regulatory",
+      "keywords": ["client money", "CASS", "segregated", "client assets", "safeguarding", "insolvency", "client funds", "trust account"]
+    },
+    {
+      "id": "fca_007",
+      "name": "Complaints Handling",
+      "description": "The contract must reference the firm's FCA-compliant complaints handling procedure, including the right to refer to the Financial Ombudsman Service (FOS).",
+      "requirementText": "The contract must include or reference a complaints handling procedure that complies with FCA DISP rules. It must state that clients have the right to complain, specify how to make a complaint, state the firm's obligation to acknowledge and resolve complaints within the FCA's prescribed timeframes (within 8 weeks for a final response), and inform the client of their right to refer unresolved complaints to the Financial Ombudsman Service (FOS) if they are an eligible complainant.",
+      "fallbackText": "If you wish to make a complaint about our services, please contact our Compliance department at [complaints@company.com] or write to [Compliance Department, Address]. We will acknowledge your complaint promptly and provide a final response within 8 weeks. If you remain dissatisfied with our response, and you are an eligible complainant, you may refer your complaint to the Financial Ombudsman Service, free of charge, at www.financial-ombudsman.org.uk or by calling 0800 023 4567.",
+      "severity": "major",
+      "category": "regulatory",
+      "keywords": ["complaint", "complaints", "Financial Ombudsman", "FOS", "DISP", "dispute", "grievance", "8 weeks", "resolution"]
+    },
+    {
+      "id": "fca_008",
+      "name": "Risk Warnings & Disclosures",
+      "description": "The contract must include appropriate risk warnings including capital at risk disclaimer and past performance disclaimers under FCA COBS 4.",
+      "requirementText": "The contract must include risk warnings appropriate to the services and products provided. At minimum, for investment services, this must include: (1) a statement that the value of investments can go down as well as up and clients may get back less than they invest; (2) past performance is not a reliable indicator of future performance; (3) any specific product risks relevant to the services provided. Risk warnings must be prominent and clearly presented.",
+      "fallbackText": "RISK WARNING: The value of investments and the income derived from them can go down as well as up. You may not get back all the money you invest. Past performance is not a reliable guide to future performance. [Product-specific risk warning: [insert relevant risks]]. You should ensure that any investment or service you enter into is suitable for your circumstances. If you have any doubts, you should seek independent financial advice.",
+      "severity": "major",
+      "category": "regulatory",
+      "keywords": ["risk warning", "capital at risk", "past performance", "value can fall", "investment risk", "risk disclosure", "may lose"]
+    },
+    {
+      "id": "fca_009",
+      "name": "Right of Withdrawal",
+      "description": "For retail clients in distance contracts, the contract must include the 14-day right of withdrawal under FCA COBS 7.",
+      "requirementText": "Where the contract is a distance contract with a retail client for a financial service, the contract must disclose the client's right to withdraw (cancel) from the contract within 14 calendar days without penalty and without providing any reason. The contract must specify the start of the withdrawal period and the procedure for exercising the right of withdrawal.",
+      "fallbackText": "If you are a Retail Client and this agreement is entered into by distance means (e.g., online, by telephone or by post), you have the right to cancel this agreement within 14 calendar days of the date it is concluded (or the date you receive this agreement if later) without penalty and without giving any reason. To exercise your right of withdrawal, please notify us in writing at [address/email] within the 14-day period. [Note on financial consequences if applicable.]",
+      "severity": "major",
+      "category": "regulatory",
+      "keywords": ["withdrawal", "cancellation", "14 day", "right to cancel", "cooling off", "distance contract", "retail client cancellation"]
+    },
+    {
+      "id": "fca_010",
+      "name": "Termination Rights",
+      "description": "The contract must provide reasonable and fair termination rights for the client, in accordance with FCA principles of treating customers fairly.",
+      "requirementText": "The contract must include clear termination provisions that allow the client to terminate the agreement with reasonable notice. For retail clients, the notice period should be reasonable (typically no more than one month). The contract must specify: the notice period required, the method of giving notice, any consequences of termination, and the firm's right to terminate on reasonable grounds with appropriate notice. Termination clauses must comply with FCA TCF (Treating Customers Fairly) principles.",
+      "fallbackText": "Either party may terminate this agreement by giving not less than [30 days'] written notice to the other party. We may terminate this agreement immediately if: (a) you are in material breach of this agreement; (b) we are required to do so by a regulatory authority; or (c) we reasonably believe continuing would expose us to regulatory sanction. Upon termination, we will provide reasonable assistance to transfer your account to a successor service provider.",
+      "severity": "major",
+      "category": "termination",
+      "keywords": ["termination", "terminate", "notice period", "cancellation", "end of agreement", "exit", "withdrawal rights"]
+    },
+    {
+      "id": "fca_011",
+      "name": "Governing Law & Jurisdiction",
+      "description": "For UK-regulated contracts, governing law should be English law and jurisdiction should be the courts of England and Wales.",
+      "requirementText": "The contract must specify that it is governed by and construed in accordance with the laws of England and Wales. The jurisdiction clause should submit disputes to the exclusive (or non-exclusive for international clients) jurisdiction of the courts of England and Wales. This ensures consistency with FCA regulatory oversight and enforcement.",
+      "fallbackText": "This agreement and any dispute or claim (including non-contractual disputes or claims) arising out of or in connection with it or its subject matter or formation shall be governed by and construed in accordance with the law of England and Wales. The parties irrevocably agree that the courts of England and Wales shall have [exclusive/non-exclusive] jurisdiction to settle any dispute or claim arising out of or in connection with this agreement.",
+      "severity": "major",
+      "category": "governance",
+      "keywords": ["governing law", "jurisdiction", "English law", "England and Wales", "courts", "applicable law", "choice of law"]
+    },
+    {
+      "id": "fca_012",
+      "name": "Data Protection Compliance",
+      "description": "The contract must address UK GDPR/Data Protection Act 2018 compliance obligations in the context of FCA regulated activities.",
+      "requirementText": "The contract must include provisions addressing the processing of personal data in compliance with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018. It must identify the data controller and processor roles, reference the firm's Privacy Notice, specify the legal basis for processing personal data, and confirm compliance with data subject rights.",
+      "fallbackText": "We will process your personal data in accordance with our Privacy Notice (available at [URL]) and in compliance with the UK General Data Protection Regulation (UK GDPR) and Data Protection Act 2018. We are the data controller for personal data you provide to us in connection with this agreement. We will process your personal data to provide the services, comply with legal obligations, and for our legitimate business interests as described in our Privacy Notice.",
+      "severity": "major",
+      "category": "data_protection",
+      "keywords": ["data protection", "GDPR", "UK GDPR", "personal data", "privacy", "DPA 2018", "data controller", "privacy notice"]
+    },
+    {
+      "id": "fca_013",
+      "name": "Liability Limitation",
+      "description": "Liability limitation clauses must be FCA-compliant and cannot exclude liability for fraud, negligence causing personal injury or death, or regulatory breaches.",
+      "requirementText": "Any limitation of liability in the contract must comply with FCA rules and UK law. The contract must not exclude or restrict liability for: (1) fraud or fraudulent misrepresentation; (2) death or personal injury caused by negligence; (3) breach of FCA regulatory obligations. Any cap on liability must be reasonable and proportionate. For retail clients, unfair limitation clauses may be unenforceable under consumer protection legislation.",
+      "fallbackText": "Our total liability to you under or in connection with this agreement, whether arising in contract, tort (including negligence), breach of statutory duty or otherwise, shall not exceed [amount/formula]. Nothing in this agreement shall limit or exclude our liability for: (a) fraud or fraudulent misrepresentation; (b) death or personal injury caused by our negligence; (c) any liability which cannot be limited or excluded by applicable law or regulation including FCA rules.",
+      "severity": "minor",
+      "category": "liability",
+      "keywords": ["liability", "limitation", "cap", "exclude", "indemnity", "damages", "negligence", "fraud", "liability limit"]
+    },
+    {
+      "id": "fca_014",
+      "name": "Variation & Amendment",
+      "description": "The contract must specify adequate notice periods for material changes, particularly for retail clients under FCA rules.",
+      "requirementText": "The contract must specify the process and notice period for varying its terms. For retail clients, material changes must be notified with reasonable advance notice (at least 30 days) to allow the client to terminate if they do not accept the changes. The contract must specify what constitutes a material change and how clients will be notified (e.g., email, written notice, website update).",
+      "fallbackText": "We may amend the terms of this agreement by giving you not less than 30 days' written notice. If you do not wish to accept the proposed amendments, you may terminate this agreement by written notice before the amendments take effect, without penalty. Your continued use of our services after the effective date of the amendments will constitute your acceptance of the amended terms. We will notify you of any changes to our charges at least 30 days in advance.",
+      "severity": "minor",
+      "category": "governance",
+      "keywords": ["variation", "amendment", "change", "modify", "notice period", "material change", "update terms"]
+    },
+    {
+      "id": "fca_015",
+      "name": "Assignment Restrictions",
+      "description": "The contract must address assignment and ensure client rights and protections are not diminished through assignment without consent.",
+      "requirementText": "The contract must address the right to assign the agreement. Client consent should be required for assignment of the contract to a third party that is not part of the same group, to ensure the client is not exposed to an unknown counterparty. The contract must confirm that any assignee will be bound by the same obligations, particularly regulatory obligations.",
+      "fallbackText": "You may not assign, transfer, charge, sub-contract or deal in any other manner with any of your rights or obligations under this agreement without our prior written consent. We may assign this agreement to: (a) any member of our group; or (b) any successor to our business, provided that (in each case) we give you at least 30 days' written notice and the assignee assumes all our obligations to you under this agreement. You may terminate this agreement if we assign it to a party that does not maintain equivalent regulatory authorisation.",
+      "severity": "minor",
+      "category": "governance",
+      "keywords": ["assignment", "assign", "transfer", "novation", "consent to assign", "change of control"]
+    },
+    {
+      "id": "fca_016",
+      "name": "Force Majeure",
+      "description": "Force majeure clauses must not be used to avoid FCA regulatory obligations and must comply with TCF principles for retail clients.",
+      "requirementText": "Force majeure provisions must be drafted so they cannot be invoked to avoid core regulatory obligations under FCA rules. The clause should specify the events that constitute force majeure, require prompt notification to the client, and ensure that regulatory protections (including client money segregation and record keeping) continue to apply during a force majeure event.",
+      "fallbackText": "Neither party shall be in breach of this agreement or liable for delay in performing, or failure to perform, any of its obligations if such delay or failure results from a Force Majeure Event. A Force Majeure Event means any event beyond a party's reasonable control. The affected party shall promptly notify the other and use reasonable endeavours to mitigate the effect of the Force Majeure Event. Nothing in this clause shall excuse either party from performing its obligations under applicable FCA rules or other regulatory obligations.",
+      "severity": "minor",
+      "category": "operational",
+      "keywords": ["force majeure", "event of force", "circumstances beyond control", "acts of god", "extraordinary event"]
+    },
+    {
+      "id": "fca_017",
+      "name": "Record Keeping",
+      "description": "The contract must address record keeping obligations consistent with FCA requirements (minimum 5 years for most MiFID II records).",
+      "requirementText": "The contract must address the firm's obligations to keep records in accordance with FCA rules. Records of transactions and communications must be retained for at least 5 years (or 7 years for pension business). The contract should confirm that clients have a right to access records relating to their transactions and that records will be kept in a durable medium as required by COBS 9A.",
+      "fallbackText": "We will maintain records of all services provided to you, transactions executed on your behalf, and communications relating to our business relationship in accordance with FCA requirements. These records will be retained for a minimum of [5/7] years from the date of the relevant transaction or communication, or such longer period as may be required by applicable law or regulation. You may request copies of records relating to your account in accordance with your rights under UK GDPR.",
+      "severity": "major",
+      "category": "regulatory",
+      "keywords": ["record keeping", "records", "retention", "5 years", "7 years", "documentation", "transaction records", "audit trail"]
+    },
+    {
+      "id": "fca_018",
+      "name": "Suitability & Appropriateness",
+      "description": "Where providing investment advice or discretionary management, the contract must address the suitability assessment obligation under FCA COBS 9.",
+      "requirementText": "Where the firm provides investment advice or discretionary portfolio management, the contract must address the suitability assessment obligation. It must confirm the firm's obligation to assess the suitability of investments/services for the client based on their knowledge, experience, financial situation and investment objectives. For execution-only services to retail clients, the contract must address appropriateness assessments where required. The contract must specify what information the client must provide to enable suitability/appropriateness assessments.",
+      "fallbackText": "Before providing investment advice or managing your portfolio on a discretionary basis, we will assess the suitability of the relevant investments or services for you. To enable us to do so, you agree to provide us with accurate and complete information about your knowledge and experience, financial situation, investment objectives and risk tolerance. You must notify us promptly of any material changes to this information. We will confirm in writing the suitability of our recommendations where required by FCA rules.",
+      "severity": "critical",
+      "category": "regulatory",
+      "keywords": ["suitability", "appropriateness", "know your client", "KYC", "investment objectives", "risk tolerance", "financial situation", "COBS 9"]
+    }
+  ]
+}

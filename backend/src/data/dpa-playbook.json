@@ -1,0 +1,181 @@
+{
+  "id": "dpa",
+  "name": "Data Processing Agreement Playbook",
+  "description": "Data Protection Agreement (DPA) playbook covering UK GDPR, GDPR, and Data Protection Act 2018 requirements for data processing contracts between controllers and processors.",
+  "version": "1.0.0",
+  "createdAt": "2025-01-01T00:00:00.000Z",
+  "updatedAt": "2025-01-01T00:00:00.000Z",
+  "isBuiltIn": true,
+  "clauses": [
+    {
+      "id": "dpa_001",
+      "name": "Controller/Processor Identification",
+      "description": "The agreement must clearly identify the data controller and data processor roles and responsibilities as required by UK GDPR Article 28.",
+      "requirementText": "The agreement must clearly identify which party is the data controller and which is the data processor (or where both parties act as controllers). The roles and responsibilities of each party must be clearly defined. If either party acts as a joint controller, this must be explicitly stated with a description of their respective responsibilities under UK GDPR Article 26.",
+      "fallbackText": "For the purposes of this Data Processing Agreement and UK GDPR: [Company A] acts as the Data Controller and is responsible for determining the purposes and means of the processing of Personal Data. [Company B] acts as the Data Processor and processes Personal Data only on behalf of and on the documented instructions of the Data Controller. [Where applicable: The parties acknowledge that they act as Joint Controllers in respect of [specified processing activities] and have determined their respective responsibilities as set out in Schedule [X].]",
+      "severity": "critical",
+      "category": "data_protection",
+      "keywords": ["data controller", "data processor", "controller", "processor", "joint controller", "Article 28", "roles", "responsibilities"]
+    },
+    {
+      "id": "dpa_002",
+      "name": "Lawful Basis for Processing",
+      "description": "The agreement must specify the lawful basis for processing personal data under UK GDPR Article 6 (and Article 9 for special category data).",
+      "requirementText": "The agreement must specify or reference the lawful basis for processing personal data under UK GDPR Article 6. For each category of personal data processed, a valid legal basis must be identified (consent, contract, legal obligation, vital interests, public task, or legitimate interests). Where special category data is processed, an additional condition under Article 9 must be identified.",
+      "fallbackText": "The Data Controller confirms that it has identified and documented a lawful basis for processing under UK GDPR Article 6 for each category of Personal Data processed under this agreement, as set out in Schedule [X]. Where Special Category Data is processed, the Data Controller confirms it has identified an additional condition under UK GDPR Article 9. The Data Processor shall process Personal Data only in accordance with the documented instructions of the Data Controller and shall not process Personal Data for any other purpose.",
+      "severity": "critical",
+      "category": "data_protection",
+      "keywords": ["lawful basis", "legal basis", "Article 6", "consent", "legitimate interests", "legal obligation", "lawful processing", "Article 9", "special category"]
+    },
+    {
+      "id": "dpa_003",
+      "name": "Processing Purpose Limitation",
+      "description": "The agreement must clearly specify and limit the purposes for which personal data is processed under UK GDPR Article 5(1)(b).",
+      "requirementText": "The agreement must clearly specify the purposes for which personal data will be processed. The data processor must be prohibited from processing personal data for any purpose other than those specified. The purposes must be specific, explicit and legitimate. Any new or changed processing purpose must require a new documented instruction from the controller.",
+      "fallbackText": "The Data Processor shall process Personal Data only for the purposes specified in Schedule [X] (the 'Permitted Purposes') and only in accordance with the documented instructions of the Data Controller. The Data Processor shall not process Personal Data for any other purpose without the prior written consent of the Data Controller. The Data Processor shall promptly notify the Data Controller if it believes any instruction infringes applicable data protection law.",
+      "severity": "critical",
+      "category": "data_protection",
+      "keywords": ["purpose limitation", "processing purpose", "specified purpose", "documented instructions", "Article 5", "permitted purpose"]
+    },
+    {
+      "id": "dpa_004",
+      "name": "Data Subject Rights",
+      "description": "The agreement must include provisions for honouring data subject rights requests under UK GDPR Articles 15-22.",
+      "requirementText": "The agreement must include provisions addressing how the data processor will assist the data controller in fulfilling data subject rights requests under UK GDPR Articles 15-22. This includes: right of access (Article 15), right to rectification (Article 16), right to erasure (Article 17), right to restriction (Article 18), right to data portability (Article 20), right to object (Article 21), rights related to automated decision-making (Article 22). The processor must respond to such requests within reasonable timeframes to enable the controller to respond within statutory deadlines.",
+      "fallbackText": "The Data Processor shall, taking into account the nature of the processing, assist the Data Controller by appropriate technical and organisational measures in fulfilling the Data Controller's obligation to respond to requests to exercise data subject rights under Chapter III of UK GDPR (including rights of access, rectification, erasure, restriction, portability and objection). The Data Processor shall notify the Data Controller of any data subject request it receives within [3 business days] and shall not respond directly to such requests without the Data Controller's prior written authorisation.",
+      "severity": "critical",
+      "category": "data_protection",
+      "keywords": ["data subject rights", "right of access", "right to erasure", "right to rectification", "data portability", "Article 15", "Article 17", "Article 20", "subject access request", "SAR"]
+    },
+    {
+      "id": "dpa_005",
+      "name": "Data Retention & Deletion",
+      "description": "The agreement must specify data retention periods and requirements for deletion or return of data in accordance with UK GDPR Article 5(1)(e).",
+      "requirementText": "The agreement must specify the retention periods for each category of personal data processed. Personal data must not be retained for longer than is necessary for the purposes for which it is processed (storage limitation principle). The agreement must specify the processor's obligations to delete or return personal data upon termination, and to delete existing copies unless required to keep them under applicable law.",
+      "fallbackText": "Personal Data shall be retained by the Data Processor only for the periods specified in Schedule [X] and shall not be retained for longer than is necessary for the purposes of processing. Upon termination or expiry of this agreement, or upon the Data Controller's written request, the Data Processor shall, at the Data Controller's election, either: (a) securely delete or destroy all Personal Data (including all copies); or (b) return all Personal Data to the Data Controller. The Data Processor shall provide written confirmation of deletion within [30 days] of receiving such request. The Data Processor may retain Personal Data to the extent and for such period as required by applicable law, provided it notifies the Data Controller of any such requirement.",
+      "severity": "major",
+      "category": "data_protection",
+      "keywords": ["retention", "deletion", "data retention", "storage limitation", "retain data", "delete", "destroy", "return data", "Article 5"]
+    },
+    {
+      "id": "dpa_006",
+      "name": "International Data Transfers",
+      "description": "The agreement must address any transfers of personal data outside the UK/EEA and ensure appropriate safeguards under UK GDPR Chapter V.",
+      "requirementText": "The agreement must address any transfers of personal data to countries outside the UK or EEA. Such transfers must only occur where: (1) the destination country has an adequacy decision from the UK ICO or European Commission; (2) appropriate safeguards are in place such as Standard Contractual Clauses (SCCs) or UK IDTA; or (3) another derogation under UK GDPR Article 49 applies. The agreement must specify the transfer mechanisms relied upon.",
+      "fallbackText": "The Data Processor shall not transfer Personal Data to any country or territory outside the United Kingdom or European Economic Area without the prior written consent of the Data Controller. Where such transfers are authorised, the Data Processor shall ensure that appropriate safeguards are in place as required by UK GDPR Chapter V, including, where applicable, the execution of the UK International Data Transfer Agreement (IDTA) or Standard Contractual Clauses (SCCs), as required. The Data Processor shall promptly notify the Data Controller of any changes to the countries in which Personal Data is processed.",
+      "severity": "critical",
+      "category": "data_protection",
+      "keywords": ["international transfer", "data transfer", "third country", "adequacy", "standard contractual clauses", "SCC", "IDTA", "EEA", "Chapter V", "cross-border"]
+    },
+    {
+      "id": "dpa_007",
+      "name": "Technical & Organisational Security Measures",
+      "description": "The agreement must specify appropriate technical and organisational security measures under UK GDPR Article 32.",
+      "requirementText": "The agreement must specify the technical and organisational security measures implemented by the data processor to protect personal data against unauthorised access, accidental loss, destruction or damage. Measures should be appropriate to the risk and must include: encryption of personal data (in transit and at rest), access controls and authentication, regular security testing, and staff training. The processor must maintain these measures throughout the term of the agreement.",
+      "fallbackText": "The Data Processor shall implement and maintain appropriate technical and organisational measures to protect Personal Data against accidental or unlawful destruction, loss, alteration, unauthorised disclosure or access, as set out in Schedule [X]. Such measures shall include at minimum: (a) encryption of Personal Data in transit and at rest using industry-standard protocols; (b) access controls ensuring only authorised personnel can access Personal Data; (c) regular security testing and vulnerability assessments; (d) staff training on data protection and security; (e) physical security measures. The Data Processor shall review and update these measures regularly to maintain an appropriate level of security.",
+      "severity": "major",
+      "category": "data_protection",
+      "keywords": ["security measures", "technical measures", "organisational measures", "encryption", "access control", "Article 32", "information security", "cybersecurity", "data security"]
+    },
+    {
+      "id": "dpa_008",
+      "name": "Personal Data Breach Notification",
+      "description": "The agreement must include the processor's obligation to notify the controller of data breaches within 72 hours under UK GDPR Article 33.",
+      "requirementText": "The agreement must require the data processor to notify the data controller without undue delay, and where feasible within 72 hours, upon becoming aware of a personal data breach. The notification must include: (1) a description of the nature of the breach; (2) categories and approximate number of data subjects and records affected; (3) likely consequences of the breach; (4) measures taken or proposed to address the breach. The processor must cooperate fully with the controller's breach investigation and response.",
+      "fallbackText": "The Data Processor shall notify the Data Controller without undue delay and, where feasible, not later than 72 hours after becoming aware of a Personal Data Breach affecting Personal Data processed under this agreement. Such notification shall include, to the extent then known: (a) a description of the nature of the breach; (b) the categories and approximate number of data subjects concerned; (c) the likely consequences of the breach; and (d) the measures taken or proposed to address the breach. The Data Processor shall provide such further information as the Data Controller reasonably requires to enable it to comply with its obligations under UK GDPR Article 33 and 34.",
+      "severity": "critical",
+      "category": "data_protection",
+      "keywords": ["data breach", "breach notification", "72 hours", "security incident", "Article 33", "personal data breach", "incident response", "breach reporting"]
+    },
+    {
+      "id": "dpa_009",
+      "name": "Sub-processor Restrictions",
+      "description": "The agreement must require written authorisation before engaging sub-processors, and ensure sub-processors are bound by equivalent obligations under UK GDPR Article 28(2).",
+      "requirementText": "The agreement must restrict the data processor from engaging sub-processors without either prior specific written authorisation from the data controller or general written authorisation with notification rights. Sub-processors must be bound by data protection obligations equivalent to those in the main agreement. The processor must remain fully liable to the controller for the acts and omissions of any sub-processor. A list of current sub-processors must be provided to the controller.",
+      "fallbackText": "The Data Processor shall not engage any sub-processor to process Personal Data without the prior [specific/general] written authorisation of the Data Controller. Where the Data Controller provides general written authorisation, the Data Processor shall inform the Data Controller of any intended changes (addition or replacement of sub-processors), giving the Data Controller the opportunity to object. The Data Processor shall impose on any sub-processor, by way of written contract, data protection obligations equivalent to those imposed on the Data Processor by this agreement. The Data Processor shall remain fully liable to the Data Controller for the performance of sub-processors' obligations.",
+      "severity": "major",
+      "category": "data_protection",
+      "keywords": ["sub-processor", "subprocessor", "third party processor", "sub-processing", "Article 28", "processor authorisation", "processor chain"]
+    },
+    {
+      "id": "dpa_010",
+      "name": "Sub-processor List",
+      "description": "The agreement should provide a current list of sub-processors or a mechanism for the controller to access this information.",
+      "requirementText": "The agreement should either include a list of approved sub-processors as a schedule or provide a mechanism by which the data controller can obtain an up-to-date list of sub-processors at any time (e.g., a URL to a maintained sub-processor list). The list should include the sub-processor's name, location, and a description of the processing they perform.",
+      "fallbackText": "The Data Processor shall maintain and make available to the Data Controller an up-to-date list of sub-processors engaged in processing Personal Data under this agreement, which shall include the sub-processor's name, entity type, country of establishment and a description of the processing carried out. This list is currently available at [URL] and shall be updated as required. The Data Processor shall notify the Data Controller of any proposed changes to this list in accordance with clause [sub-processor restrictions].",
+      "severity": "minor",
+      "category": "data_protection",
+      "keywords": ["sub-processor list", "list of processors", "processor register", "third party list", "subprocessor register"]
+    },
+    {
+      "id": "dpa_011",
+      "name": "Data Protection Officer",
+      "description": "Where a DPO is required, the agreement should reference the DPO contact details for both parties.",
+      "requirementText": "Where a party is required to appoint a Data Protection Officer (DPO) under UK GDPR Article 37, the agreement should reference the DPO and provide or reference their contact details. The DPO must be appropriately resourced and able to perform their tasks independently. Where a DPO has not been appointed but a representative is designated under UK GDPR Article 27, this should also be referenced.",
+      "fallbackText": "The Data Controller's Data Protection Officer (or designated representative) can be contacted at: [DPO name/title], [email], [address]. The Data Processor's Data Protection Officer (or designated representative) can be contacted at: [DPO name/title], [email], [address]. [Where applicable: [Party] has designated a representative in the UK/EU pursuant to UK GDPR/GDPR Article 27, who can be contacted at: [representative details].]",
+      "severity": "major",
+      "category": "data_protection",
+      "keywords": ["data protection officer", "DPO", "Article 37", "privacy officer", "designated representative", "Article 27"]
+    },
+    {
+      "id": "dpa_012",
+      "name": "Data Protection Impact Assessment",
+      "description": "The agreement must include the processor's obligation to assist with DPIAs required under UK GDPR Article 35.",
+      "requirementText": "The agreement must include provisions requiring the data processor to provide reasonable assistance to the data controller in conducting Data Protection Impact Assessments (DPIAs) where required under UK GDPR Article 35. The processor must also assist with prior consultation with the ICO where required under Article 36. The processor must provide all information necessary for the controller to demonstrate compliance.",
+      "fallbackText": "The Data Processor shall, taking into account the nature of processing and the information available to it, provide reasonable assistance to the Data Controller with: (a) ensuring compliance with the obligations pursuant to UK GDPR Articles 32 to 36 (security, breach notification, DPIAs and prior consultation); (b) conducting any Data Protection Impact Assessment required under Article 35; and (c) any prior consultation with the Information Commissioner's Office required under Article 36. Such assistance shall be provided at the Data Processor's cost unless it relates solely to the Data Processor's own processing operations.",
+      "severity": "minor",
+      "category": "data_protection",
+      "keywords": ["DPIA", "data protection impact assessment", "privacy impact assessment", "Article 35", "Article 36", "prior consultation", "ICO consultation"]
+    },
+    {
+      "id": "dpa_013",
+      "name": "Audit Rights",
+      "description": "The agreement must provide the controller with the right to audit the processor's compliance with data protection obligations under UK GDPR Article 28(3)(h).",
+      "requirementText": "The agreement must grant the data controller the right to audit the data processor's compliance with data protection obligations. This should include: the right to conduct audits and inspections (or mandate a third-party auditor); the right to receive audit reports and certifications; the processor's obligation to contribute all information necessary to demonstrate compliance; and the processor's obligation to allow and contribute to audits. Reasonable notice requirements and confidentiality obligations for audit activities may be specified.",
+      "fallbackText": "The Data Processor shall make available to the Data Controller all information necessary to demonstrate compliance with the obligations laid down in UK GDPR Article 28 and this agreement, and shall allow for and contribute to audits, including inspections, conducted by the Data Controller or an auditor mandated by the Data Controller. The Data Controller shall give the Data Processor [30 days'] prior written notice of any audit and shall ensure that any third-party auditor is bound by obligations of confidentiality. The Data Processor may satisfy its audit obligations under this clause by providing the Data Controller with the results of relevant third-party audits (such as ISO 27001 certification or SOC 2 Type II report).",
+      "severity": "major",
+      "category": "data_protection",
+      "keywords": ["audit rights", "audit", "inspection", "right to audit", "Article 28", "compliance audit", "third party audit", "ISO 27001", "SOC 2"]
+    },
+    {
+      "id": "dpa_014",
+      "name": "Data Deletion Upon Termination",
+      "description": "Upon termination, the processor must delete or return all personal data within a defined timeframe.",
+      "requirementText": "The agreement must specify the data processor's obligations upon termination or expiry of the agreement. The processor must either return all personal data to the controller or securely delete all personal data (and all copies) within a specified timeframe (typically 30 days). The processor must provide written certification of deletion. The processor may retain data only to the extent required by applicable law.",
+      "fallbackText": "Upon termination or expiry of this agreement for any reason, the Data Processor shall, at the Data Controller's written election made within [30 days] of termination: (a) return to the Data Controller all Personal Data (in a commonly used machine-readable format); or (b) securely delete or destroy all Personal Data in its possession (including all copies held by sub-processors), unless applicable law requires continued storage. The Data Processor shall provide written confirmation of such return or deletion to the Data Controller within [30 days] of termination. Clauses of this agreement relating to confidentiality and security shall survive termination.",
+      "severity": "critical",
+      "category": "data_protection",
+      "keywords": ["deletion on termination", "return of data", "post-termination", "data destruction", "data return", "secure deletion", "termination obligations"]
+    },
+    {
+      "id": "dpa_015",
+      "name": "Confidentiality of Processing",
+      "description": "The agreement must ensure that persons authorised to process personal data are bound by confidentiality obligations.",
+      "requirementText": "The agreement must ensure that persons authorised by the data processor to process personal data are subject to appropriate confidentiality obligations. This includes employees, contractors and any other persons who have access to personal data. The confidentiality obligation must persist after the end of employment or the processing activity. The processor must ensure it has appropriate contractual confidentiality obligations in place with its staff.",
+      "fallbackText": "The Data Processor shall ensure that persons authorised to process Personal Data under this agreement (including all employees, sub-contractors and agents) are subject to appropriate obligations of confidentiality, whether by professional obligation or contractual commitment, and are trained in data protection requirements applicable to their role. The Data Processor shall ensure that access to Personal Data is limited to those persons who require such access in connection with the performance of the Data Processor's obligations under this agreement.",
+      "severity": "major",
+      "category": "data_protection",
+      "keywords": ["confidentiality", "staff obligations", "authorised persons", "non-disclosure", "confidential information", "employee confidentiality", "access limitation"]
+    },
+    {
+      "id": "dpa_016",
+      "name": "Standard Contractual Clauses",
+      "description": "Where personal data is transferred to countries outside the UK/EEA, Standard Contractual Clauses or UK IDTA must be executed.",
+      "requirementText": "Where personal data is transferred from the UK to a non-adequate third country, the parties must execute the UK International Data Transfer Agreement (IDTA) or, for EU data, the EU Standard Contractual Clauses (SCCs) as adopted by the European Commission. The SCCs/IDTA must be incorporated into the agreement or executed as a separate addendum. The parties must complete all annexes required and ensure that the SCCs/IDTA take precedence over conflicting provisions.",
+      "fallbackText": "To the extent that the transfer of Personal Data from the United Kingdom to a third country is required under this agreement, and where an adequacy decision is not in place, the parties agree to execute the UK International Data Transfer Agreement (IDTA) issued by the Information Commissioner's Office, as supplemented by the applicable Addendum to the EU Standard Contractual Clauses (where EU data is also transferred). The IDTA/SCCs, once executed, form part of and are incorporated into this agreement. In the event of any conflict between this agreement and the IDTA/SCCs, the IDTA/SCCs shall prevail.",
+      "severity": "major",
+      "category": "data_protection",
+      "keywords": ["standard contractual clauses", "SCC", "IDTA", "international data transfer agreement", "model clauses", "adequacy decision", "transfer mechanism", "EU SCCs"]
+    },
+    {
+      "id": "dpa_017",
+      "name": "Consent Mechanism",
+      "description": "Where consent is the lawful basis for processing, the agreement must address how valid, freely-given, informed and specific consent is obtained and recorded.",
+      "requirementText": "Where the lawful basis for processing is consent under UK GDPR Article 6(1)(a) or Article 9(2)(a) for special category data, the agreement must address the mechanism for obtaining valid consent. Consent must be freely given, specific, informed and unambiguous. The agreement must address how consent is recorded, how it can be withdrawn, and what happens upon withdrawal. Pre-ticked boxes or inactivity do not constitute valid consent.",
+      "fallbackText": "Where the Data Controller processes Personal Data on the basis of consent, the Data Controller shall obtain consent in accordance with UK GDPR requirements, ensuring that consent is: (a) freely given and not conditional on the provision of a service where processing is not necessary for that service; (b) specific to the identified processing purpose(s); (c) informed, with data subjects provided with clear information about the processing; and (d) given by a clear affirmative action. The Data Controller shall maintain records of consent obtained and shall ensure that data subjects can withdraw consent at any time as easily as they gave it. The Data Processor shall assist the Data Controller in implementing mechanisms for obtaining and recording consent as required.",
+      "severity": "major",
+      "category": "data_protection",
+      "keywords": ["consent", "explicit consent", "freely given", "withdraw consent", "opt-in", "consent mechanism", "Article 6", "consent records", "informed consent"]
+    }
+  ]
+}
