@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DPA_Agreement</fullName>
+    <active>true</active>
+    <description>Data Protection Agreement</description>
+    <label>DPA Agreement</label>
+</RecordType>

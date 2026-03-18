@@ -1,0 +1,59 @@
+<!-- LOI (Letter of Intent) Template -->
+<apex:page controller="CLMAgreementController" renderAs="PDF" applyBodyTag="false" showHeader="false" sidebar="false" standardStylesheets="false">
+<head>
+<style type="text/css">
+    @page { size: A4; margin: 2.5cm 2cm; @bottom-center { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #666; } }
+    body { font-family: "Times New Roman", Times, serif; font-size: 11pt; color: #1a1a1a; line-height: 1.6; }
+    .letterhead { border-bottom: 2px solid #263238; padding-bottom: 12pt; margin-bottom: 20pt; }
+    .company-name { font-size: 18pt; font-weight: bold; color: #263238; }
+    .company-addr { font-size: 9pt; color: #555; }
+    .date-line { text-align: right; margin-bottom: 20pt; font-style: italic; }
+    .recipient { margin-bottom: 20pt; }
+    .subject { font-weight: bold; text-decoration: underline; margin-bottom: 16pt; }
+    p { margin: 0 0 10pt 0; text-align: justify; }
+    h2 { font-size: 11pt; font-weight: bold; margin: 12pt 0 6pt 0; }
+    .sig-block { margin-top: 30pt; }
+    .sig-line { border-bottom: 1px solid #333; width: 200pt; height: 24pt; margin-bottom: 4pt; }
+    .footer { margin-top: 20pt; border-top: 1px solid #ccc; padding-top: 6pt; font-size: 8pt; color: #888; text-align: center; }
+</style>
+</head>
+<body>
+<div class="letterhead">
+    <div class="company-name">{!companyName}</div>
+    <div class="company-addr">{!companyAddress}</div>
+</div>
+<div class="date-line">{!todayStr}</div>
+<div class="recipient">
+    <strong>{!agreement.Counterparty_Name__c}</strong><br/>
+    {!agreement.Counterparty_Address__c}
+</div>
+<div class="subject">Re: Letter of Intent — {!agreement.Name}</div>
+<p>Dear Sir / Madam,</p>
+<p>This Letter of Intent ("<strong>LOI</strong>") sets out the principal terms upon which <strong>{!companyName}</strong> ("<strong>Proposing Party</strong>") intends to enter into a transaction with <strong>{!agreement.Counterparty_Name__c}</strong> ("<strong>Receiving Party</strong>"), subject to the execution of definitive binding agreements.</p>
+<h2>1. Proposed Transaction</h2>
+<p>{!agreement.Services_Description__c}</p>
+<h2>2. Indicative Commercial Terms</h2>
+<p>Indicative value of the proposed transaction: <strong>£<apex:outputField value="{!agreement.Contract_Value__c}"/></strong>.</p>
+<p>The parties intend to commence detailed negotiations with a view to executing definitive agreements by <strong>{!expiryDateStr}</strong>.</p>
+<h2>3. Exclusivity</h2>
+<p>The Receiving Party agrees not to solicit, negotiate or enter into discussions with any third party regarding a similar transaction for a period of <strong>{!agreement.Notice_Period_Days__c} days</strong> from the date of this LOI.</p>
+<h2>4. Confidentiality</h2>
+<p>The parties agree that the existence and contents of this LOI and all discussions relating to the proposed transaction are strictly confidential.</p>
+<h2>5. Non-Binding Nature</h2>
+<p>This LOI, other than Clauses 3 and 4 (Exclusivity and Confidentiality), is not legally binding and does not create any legal obligation on either party to complete the proposed transaction. Either party may withdraw at any time.</p>
+<h2>6. Governing Law</h2>
+<p>This LOI is governed by the laws of <strong>{!agreement.Governing_Law__c}</strong>.</p>
+<apex:outputText rendered="{!NOT(ISBLANK(agreement.Special_Terms__c))}"><h2>7. Additional Terms</h2><p>{!agreement.Special_Terms__c}</p></apex:outputText>
+<p>Please sign and return a copy of this LOI to indicate your agreement with the above terms.</p>
+<p>Yours faithfully,</p>
+<div class="sig-block">
+    <div class="sig-line"></div>
+    <p><strong>{!agreement.Signatory_Name__c}</strong><br/>{!agreement.Signatory_Title__c}<br/>{!companyName}</p>
+    <br/><br/>
+    <p><strong>Agreed and accepted by {!agreement.Counterparty_Name__c}:</strong></p>
+    <div class="sig-line"></div>
+    <p>Name: ___________________________ &nbsp;&nbsp; Title: ___________________________ &nbsp;&nbsp; Date: ___________________________</p>
+</div>
+<div class="footer">{!companyName} &bull; LOI &bull; Ref: {!agreement.Name} &bull; Generated: {!todayStr}</div>
+</body>
+</apex:page>

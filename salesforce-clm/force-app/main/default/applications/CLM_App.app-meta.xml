@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultLandingTab>CLM_Agreement__c</defaultLandingTab>
+    <description>Salesforce CLM - Contract Lifecycle Management Application</description>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isServiceCloudConsole>false</isServiceCloudConsole>
+    <label>CLM App</label>
+    <navType>Standard</navType>
+    <tabs>standard-home</tabs>
+    <tabs>CLM_Agreement__c</tabs>
+    <tabs>standard-Account</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-dashboard</tabs>
+    <uiType>Lightning</uiType>
+    <utilities>
+        <utilityItems>
+            <name>CLM_Dashboard</name>
+            <utilityLabel>CLM Dashboard</utilityLabel>
+            <utilityName>clmDashboard</utilityName>
+        </utilityItems>
+    </utilities>
+</CustomApplication>

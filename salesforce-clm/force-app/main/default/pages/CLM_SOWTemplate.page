@@ -1,0 +1,94 @@
+<!-- SOW (Statement of Work) Template -->
+<apex:page controller="CLMAgreementController" renderAs="PDF" applyBodyTag="false" showHeader="false" sidebar="false" standardStylesheets="false">
+<head>
+<style type="text/css">
+    @page { size: A4; margin: 2.5cm 2cm; @bottom-center { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #666; } }
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: #1a1a1a; line-height: 1.5; }
+    .header { border-bottom: 3px solid #bf360c; padding-bottom: 12pt; margin-bottom: 16pt; }
+    .header-company { font-size: 16pt; font-weight: bold; color: #bf360c; }
+    .doc-title { font-size: 15pt; font-weight: bold; text-align: center; color: #bf360c; margin: 16pt 0 6pt 0; text-transform: uppercase; }
+    .doc-sub { font-size: 9pt; text-align: center; color: #555; margin-bottom: 20pt; }
+    .parties-box { border: 1px solid #ffccbc; padding: 12pt; margin-bottom: 16pt; background: #fbe9e7; }
+    .parties-table { width: 100%; border-collapse: collapse; }
+    .parties-table td { padding: 4pt 8pt; vertical-align: top; }
+    .parties-table .lbl { font-weight: bold; color: #bf360c; width: 30%; font-size: 9pt; }
+    h1 { font-size: 12pt; color: #bf360c; border-bottom: 1px solid #bf360c; padding-bottom: 3pt; margin-top: 16pt; margin-bottom: 8pt; }
+    p { margin: 0 0 7pt 0; text-align: justify; }
+    .clause-num { font-weight: bold; }
+    .scope-box { border-left: 3pt solid #bf360c; padding: 6pt 10pt; background: #fce4dc; margin: 8pt 0; }
+    table.deliverables { width: 100%; border-collapse: collapse; margin: 8pt 0; }
+    table.deliverables th { background: #bf360c; color: #fff; padding: 5pt 8pt; text-align: left; font-size: 9pt; }
+    table.deliverables td { padding: 4pt 8pt; border: 1px solid #ccc; font-size: 9pt; }
+    .sig-table { width: 100%; margin-top: 30pt; border-collapse: collapse; }
+    .sig-table td { width: 45%; vertical-align: bottom; padding: 0 6pt; }
+    .sig-line { border-bottom: 1px solid #333; height: 24pt; margin-bottom: 4pt; }
+    .sig-label { font-size: 8pt; color: #666; }
+    .footer { margin-top: 20pt; border-top: 1px solid #ccc; padding-top: 6pt; font-size: 8pt; color: #888; text-align: center; }
+</style>
+</head>
+<body>
+<div class="header">
+    <div class="header-company">{!companyName}</div>
+    <div style="font-size: 9pt; color: #444;">{!companyAddress}</div>
+</div>
+
+<div class="doc-title">Statement of Work</div>
+<div class="doc-sub">Ref: {!agreement.Name} &bull; Date: {!todayStr}</div>
+
+<div class="parties-box">
+    <table class="parties-table">
+        <tr><td class="lbl">Service Provider:</td><td><strong>{!companyName}</strong><br/>{!companyAddress}</td></tr>
+        <tr><td class="lbl">Client:</td><td><strong>{!agreement.Counterparty_Name__c}</strong><br/>{!agreement.Counterparty_Address__c}</td></tr>
+        <tr><td class="lbl">Project Start:</td><td>{!effectiveDateStr}</td></tr>
+        <tr><td class="lbl">Project End:</td><td>{!expiryDateStr}</td></tr>
+        <tr><td class="lbl">Project Value:</td><td><strong>£<apex:outputField value="{!agreement.Contract_Value__c}"/></strong></td></tr>
+        <tr><td class="lbl">Governing Law:</td><td>{!agreement.Governing_Law__c}</td></tr>
+    </table>
+</div>
+
+<h1>1. Background and Objectives</h1>
+<p>This Statement of Work ("<strong>SOW</strong>") is entered into between <strong>{!companyName}</strong> ("<strong>Provider</strong>") and <strong>{!agreement.Counterparty_Name__c}</strong> ("<strong>Client</strong>"), and is incorporated into and governed by the parties' Master Service Agreement.</p>
+
+<h1>2. Scope of Work</h1>
+<div class="scope-box">{!agreement.Services_Description__c}</div>
+
+<h1>3. Deliverables and Milestones</h1>
+<table class="deliverables">
+    <tr><th>Deliverable</th><th>Description</th><th>Due Date</th><th>Acceptance Criteria</th></tr>
+    <tr><td>Deliverable 1</td><td>[To be specified]</td><td>[Date]</td><td>[Criteria]</td></tr>
+    <tr><td>Deliverable 2</td><td>[To be specified]</td><td>[Date]</td><td>[Criteria]</td></tr>
+    <tr><td>Final Delivery</td><td>Project completion</td><td>{!expiryDateStr}</td><td>Client sign-off</td></tr>
+</table>
+
+<h1>4. Fees and Payment Schedule</h1>
+<p><span class="clause-num">4.1</span> Total project fee: <strong>£<apex:outputField value="{!agreement.Contract_Value__c}"/></strong>, payable as agreed in the payment schedule.</p>
+<p><span class="clause-num">4.2</span> Invoices shall be issued monthly unless a different schedule is agreed in writing.</p>
+<p><span class="clause-num">4.3</span> Expenses: Reasonable, pre-approved expenses will be reimbursed against receipts.</p>
+
+<h1>5. Client Responsibilities</h1>
+<p><span class="clause-num">5.1</span> Client agrees to: (a) provide timely access to information, personnel and systems required; (b) designate a Project Manager as primary contact; (c) review and approve deliverables within 5 business days.</p>
+
+<h1>6. Change Management</h1>
+<p><span class="clause-num">6.1</span> Any changes to scope must be agreed in a written Change Order signed by both parties before work commences. Changes may affect timeline and fees.</p>
+
+<h1>7. Acceptance</h1>
+<p><span class="clause-num">7.1</span> Client shall accept or reject each deliverable within 5 business days. Rejection must include written reasons. If no response within 5 days, deliverable is deemed accepted.</p>
+
+<h1>8. Governing Law and Integration</h1>
+<p><span class="clause-num">8.1</span> This SOW is governed by the laws of <strong>{!agreement.Governing_Law__c}</strong> and forms part of the MSA between the parties.</p>
+
+<apex:outputText rendered="{!NOT(ISBLANK(agreement.Special_Terms__c))}">
+<h1>9. Special Terms</h1>
+<p>{!agreement.Special_Terms__c}</p>
+</apex:outputText>
+
+<table class="sig-table">
+    <tr>
+        <td><div class="sig-line"></div><div class="sig-label">For <strong>{!companyName}</strong></div><br/><div class="sig-label">Name: {!agreement.Signatory_Name__c} &nbsp;&nbsp; Title: {!agreement.Signatory_Title__c}</div><div class="sig-label">Date: ___________________________</div></td>
+        <td></td>
+        <td><div class="sig-line"></div><div class="sig-label">For <strong>{!agreement.Counterparty_Name__c}</strong></div><br/><div class="sig-label">Name: ___________________________ &nbsp;&nbsp; Title: _______________</div><div class="sig-label">Date: ___________________________</div></td>
+    </tr>
+</table>
+<div class="footer">{!companyName} &bull; SOW &bull; Ref: {!agreement.Name} &bull; Generated: {!todayStr}</div>
+</body>
+</apex:page>

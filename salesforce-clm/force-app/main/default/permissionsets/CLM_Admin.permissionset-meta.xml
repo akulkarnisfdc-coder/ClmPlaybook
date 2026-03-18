@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>CLM Administrator - full access including delete and manage all records</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>CLM Admin</label>
+    <userLicense>Salesforce</userLicense>
+
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>true</allowDelete>
+        <allowEdit>true</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>true</modifyAllRecords>
+        <object>CLM_Agreement__c</object>
+        <viewAllRecords>true</viewAllRecords>
+    </objectPermissions>
+
+    <!-- Custom Permission: allows status override in trigger -->
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CLM_Admin_Override</name>
+    </customPermissions>
+
+    <classAccesses>
+        <apexClass>CLMDocumentGenerationController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>CLMDocumentGenerationService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>CLMAgreementController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>CLMAgreementTriggerHandler</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+
+    <pageAccesses>
+        <apexPage>CLM_FCATemplate</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+    <pageAccesses>
+        <apexPage>CLM_DPATemplate</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+    <pageAccesses>
+        <apexPage>CLM_NDATemplate</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+    <pageAccesses>
+        <apexPage>CLM_MSATemplate</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+    <pageAccesses>
+        <apexPage>CLM_SOWTemplate</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+    <pageAccesses>
+        <apexPage>CLM_SLATemplate</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+    <pageAccesses>
+        <apexPage>CLM_LOITemplate</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+    <pageAccesses>
+        <apexPage>CLM_VendorTemplate</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+    <pageAccesses>
+        <apexPage>CLM_CustomerTemplate</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+    <pageAccesses>
+        <apexPage>CLM_EmploymentTemplate</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+
+    <tabSettings>
+        <tab>CLM_Agreement__c</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+</PermissionSet>

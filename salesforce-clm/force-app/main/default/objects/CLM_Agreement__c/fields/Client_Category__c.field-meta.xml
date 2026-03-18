@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_Category__c</fullName>
+    <description>FCA Client Categorisation - determines regulatory protections applicable. Relevant for FCA Agreement type.</description>
+    <externalId>false</externalId>
+    <label>Client Category</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Retail Client</fullName>
+                <default>true</default>
+                <label>Retail Client</label>
+            </value>
+            <value>
+                <fullName>Professional Client</fullName>
+                <default>false</default>
+                <label>Professional Client</label>
+            </value>
+            <value>
+                <fullName>Eligible Counterparty</fullName>
+                <default>false</default>
+                <label>Eligible Counterparty</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

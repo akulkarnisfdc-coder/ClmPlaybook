@@ -1,0 +1,46 @@
+<template>
+    <div class="slds-var-p-around_medium">
+        <template if:false={isGenerating}>
+            <template if:false={isGenerated}>
+                <p class="slds-text-body_regular slds-var-m-bottom_medium">
+                    Generate a PDF document for this <strong>{agreementType}</strong> using the configured template.
+                    The document will be auto-populated with account and agreement data and attached to this record.
+                </p>
+                <div class="slds-text-align_center">
+                    <lightning-button
+                        label="Generate Document"
+                        variant="brand"
+                        icon-name="utility:new_direct_message"
+                        onclick={handleGenerate}
+                    ></lightning-button>
+                </div>
+            </template>
+            <template if:true={isGenerated}>
+                <div class="slds-text-align_center success-block">
+                    <lightning-icon icon-name="utility:success" size="large" variant="success"></lightning-icon>
+                    <p class="slds-text-heading_small slds-var-m-top_small">Document Generated!</p>
+                    <lightning-button
+                        label="Download PDF"
+                        variant="neutral"
+                        icon-name="utility:download"
+                        onclick={handleDownload}
+                        class="slds-var-m-top_small"
+                    ></lightning-button>
+                </div>
+            </template>
+        </template>
+
+        <template if:true={isGenerating}>
+            <div class="slds-text-align_center slds-var-p-around_medium">
+                <lightning-spinner alternative-text="Generating document..." size="medium"></lightning-spinner>
+                <p class="slds-text-body_regular slds-var-m-top_small">Generating PDF...</p>
+            </div>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="slds-notify slds-notify_alert slds-alert_error slds-var-m-top_small" role="alert">
+                {errorMessage}
+            </div>
+        </template>
+    </div>
+</template>

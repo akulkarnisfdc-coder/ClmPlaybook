@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customObject>true</customObject>
+    <description>CLM Agreements tab</description>
+    <label>CLM Agreements</label>
+    <motif>Custom58: Handshake</motif>
+</CustomTab>

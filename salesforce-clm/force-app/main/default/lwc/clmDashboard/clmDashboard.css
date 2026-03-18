@@ -1,0 +1,94 @@
+/* KPI Cards */
+.kpi-card {
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    min-height: 100px;
+}
+
+.kpi-card--total    { background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #fff; }
+.kpi-card--active   { background: linear-gradient(135deg, #34a853, #1e7e34); color: #fff; }
+.kpi-card--pending  { background: linear-gradient(135deg, #fbbc04, #f57c00); color: #fff; }
+.kpi-card--expiring { background: linear-gradient(135deg, #ea4335, #c62828); color: #fff; }
+
+.kpi-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+    margin-bottom: 0.25rem;
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.kpi-icon {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    opacity: 0.3;
+}
+
+/* Type Breakdown Bar Chart */
+.type-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.type-bar-label {
+    width: 160px;
+    font-size: 0.75rem;
+    color: #444;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+}
+
+.type-bar-track {
+    flex: 1;
+    height: 12px;
+    background: #e8e8e8;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.type-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1a73e8, #34a853);
+    border-radius: 6px;
+    transition: width 0.4s ease;
+    min-width: 4px;
+}
+
+.type-bar-count {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #444;
+    width: 30px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* Status badges */
+.status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+.status-draft      { background: #e8e8e8; color: #555; }
+.status-review     { background: #fff3cd; color: #856404; }
+.status-pending    { background: #cce5ff; color: #004085; }
+.status-approved   { background: #d4edda; color: #155724; }
+.status-executed   { background: #d1ecf1; color: #0c5460; }
+.status-expired    { background: #f8d7da; color: #721c24; }
+.status-terminated { background: #f5c6cb; color: #721c24; }
+.status-cancelled  { background: #e2e3e5; color: #383d41; }

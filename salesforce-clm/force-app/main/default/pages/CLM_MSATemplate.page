@@ -1,0 +1,96 @@
+<!-- MSA (Master Service Agreement) Template -->
+<apex:page controller="CLMAgreementController" renderAs="PDF" applyBodyTag="false" showHeader="false" sidebar="false" standardStylesheets="false">
+<head>
+<style type="text/css">
+    @page { size: A4; margin: 2.5cm 2cm; @bottom-center { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #666; } }
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: #1a1a1a; line-height: 1.5; }
+    .header { border-bottom: 3px solid #4a148c; padding-bottom: 12pt; margin-bottom: 16pt; }
+    .header-company { font-size: 16pt; font-weight: bold; color: #4a148c; }
+    .doc-title { font-size: 15pt; font-weight: bold; text-align: center; color: #4a148c; margin: 16pt 0 6pt 0; text-transform: uppercase; }
+    .doc-sub { font-size: 9pt; text-align: center; color: #555; margin-bottom: 20pt; }
+    .parties-box { border: 1px solid #ce93d8; padding: 12pt; margin-bottom: 16pt; background: #f3e5f5; }
+    .parties-table { width: 100%; border-collapse: collapse; }
+    .parties-table td { padding: 4pt 8pt; vertical-align: top; }
+    .parties-table .lbl { font-weight: bold; color: #4a148c; width: 30%; font-size: 9pt; }
+    h1 { font-size: 12pt; color: #4a148c; border-bottom: 1px solid #4a148c; padding-bottom: 3pt; margin-top: 16pt; margin-bottom: 8pt; }
+    p { margin: 0 0 7pt 0; text-align: justify; }
+    .clause-num { font-weight: bold; }
+    .scope-box { border-left: 3pt solid #4a148c; padding: 6pt 10pt; background: #ede7f6; margin: 8pt 0; }
+    .sig-table { width: 100%; margin-top: 30pt; border-collapse: collapse; }
+    .sig-table td { width: 45%; vertical-align: bottom; padding: 0 6pt; }
+    .sig-line { border-bottom: 1px solid #333; height: 24pt; margin-bottom: 4pt; }
+    .sig-label { font-size: 8pt; color: #666; }
+    .footer { margin-top: 20pt; border-top: 1px solid #ccc; padding-top: 6pt; font-size: 8pt; color: #888; text-align: center; }
+</style>
+</head>
+<body>
+<div class="header">
+    <div class="header-company">{!companyName}</div>
+    <div style="font-size: 9pt; color: #444;">{!companyAddress}</div>
+</div>
+
+<div class="doc-title">Master Service Agreement</div>
+<div class="doc-sub">Ref: {!agreement.Name} &bull; Date: {!todayStr}</div>
+
+<div class="parties-box">
+    <table class="parties-table">
+        <tr><td class="lbl">Service Provider:</td><td><strong>{!companyName}</strong><br/>{!companyAddress}</td></tr>
+        <tr><td class="lbl">Client:</td><td><strong>{!agreement.Counterparty_Name__c}</strong><br/>{!agreement.Counterparty_Address__c}</td></tr>
+        <tr><td class="lbl">Effective Date:</td><td>{!effectiveDateStr}</td></tr>
+        <tr><td class="lbl">Initial Term:</td><td>{!effectiveDateStr} to {!expiryDateStr}</td></tr>
+        <tr><td class="lbl">Contract Value:</td><td>£<apex:outputField value="{!agreement.Contract_Value__c}"/></td></tr>
+    </table>
+</div>
+
+<p>This Master Service Agreement ("<strong>MSA</strong>") governs all services provided by <strong>{!companyName}</strong> ("<strong>Provider</strong>") to <strong>{!agreement.Counterparty_Name__c}</strong> ("<strong>Client</strong>"). Individual Statements of Work ("SOWs") shall be governed by this MSA.</p>
+
+<h1>1. Scope of Services</h1>
+<div class="scope-box">{!agreement.Services_Description__c}</div>
+<p><span class="clause-num">1.1</span> Additional services beyond the scope above shall require a written Change Order or SOW signed by both parties.</p>
+
+<h1>2. Fees and Payment</h1>
+<p><span class="clause-num">2.1</span> Fees shall be set forth in individual SOWs. Payment is due within 30 days of invoice.</p>
+<p><span class="clause-num">2.2</span> Late payments shall accrue interest at 2% per month above the Bank of England base rate.</p>
+<apex:outputText rendered="{!agreement.Contract_Value__c != null}">
+<p><span class="clause-num">2.3</span> The total estimated contract value is <strong>£<apex:outputField value="{!agreement.Contract_Value__c}"/></strong>.</p>
+</apex:outputText>
+
+<h1>3. Intellectual Property</h1>
+<p><span class="clause-num">3.1</span> All pre-existing IP of either party remains the property of that party. Work product developed specifically for Client under a SOW shall vest in Client upon full payment.</p>
+<p><span class="clause-num">3.2</span> Provider retains ownership of general methodologies, tools and know-how developed in the course of providing services.</p>
+
+<h1>4. Confidentiality</h1>
+<p><span class="clause-num">4.1</span> Each party shall keep confidential all Confidential Information of the other party and shall not disclose it to any third party without prior written consent, except as required by law.</p>
+
+<h1>5. Warranties</h1>
+<p><span class="clause-num">5.1</span> Provider warrants that: (a) services will be performed in a professional and workmanlike manner; (b) it has all necessary rights to provide the services.</p>
+<p><span class="clause-num">5.2</span> Except as stated above, all warranties, express or implied, are disclaimed to the fullest extent permitted by law.</p>
+
+<h1>6. Limitation of Liability</h1>
+<p><span class="clause-num">6.1</span> Neither party shall be liable for indirect, incidental, consequential, special or punitive damages.</p>
+<apex:outputText rendered="{!agreement.Liability_Cap__c != null}">
+<p><span class="clause-num">6.2</span> Provider's total aggregate liability shall not exceed <strong>£<apex:outputField value="{!agreement.Liability_Cap__c}"/></strong>.</p>
+</apex:outputText>
+
+<h1>7. Term and Termination</h1>
+<p><span class="clause-num">7.1</span> This MSA commences on {!effectiveDateStr} and continues until {!expiryDateStr}, and renews automatically for successive one-year terms unless terminated with {!agreement.Notice_Period_Days__c} days' notice.</p>
+<p><span class="clause-num">7.2</span> Either party may terminate for material breach upon 30 days' written notice if the breach is not cured within that period.</p>
+
+<h1>8. Governing Law</h1>
+<p><span class="clause-num">8.1</span> This Agreement is governed by the laws of <strong>{!agreement.Governing_Law__c}</strong>.</p>
+
+<apex:outputText rendered="{!NOT(ISBLANK(agreement.Special_Terms__c))}">
+<h1>9. Special Terms</h1>
+<p>{!agreement.Special_Terms__c}</p>
+</apex:outputText>
+
+<table class="sig-table">
+    <tr>
+        <td><div class="sig-line"></div><div class="sig-label">For <strong>{!companyName}</strong> (Provider)</div><br/><div class="sig-label">Name: {!agreement.Signatory_Name__c} &nbsp;&nbsp; Title: {!agreement.Signatory_Title__c}</div><div class="sig-label">Date: ___________________________</div></td>
+        <td></td>
+        <td><div class="sig-line"></div><div class="sig-label">For <strong>{!agreement.Counterparty_Name__c}</strong> (Client)</div><br/><div class="sig-label">Name: ___________________________ &nbsp;&nbsp; Title: _______________</div><div class="sig-label">Date: ___________________________</div></td>
+    </tr>
+</table>
+<div class="footer">{!companyName} &bull; MSA &bull; Ref: {!agreement.Name} &bull; Generated: {!todayStr}</div>
+</body>
+</apex:page>

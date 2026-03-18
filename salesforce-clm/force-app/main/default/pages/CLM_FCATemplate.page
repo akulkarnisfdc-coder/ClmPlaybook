@@ -1,0 +1,216 @@
+<!-- FCA Client Agreement Template
+     Record Type: FCA_Agreement
+     Fields auto-populated:
+       - companyName       ← Account.Name
+       - companyAddress    ← Account.BillingAddress (full formatted)
+       - effectiveDateStr  ← CLM_Agreement__c.Effective_Date__c
+       - FCA_Registration_Number__c, Client_Category__c, Services_Description__c, etc.
+-->
+<apex:page controller="CLMAgreementController"
+           renderAs="PDF"
+           applyBodyTag="false"
+           showHeader="false"
+           sidebar="false"
+           standardStylesheets="false">
+<head>
+<style type="text/css">
+    @page {
+        size: A4;
+        margin: 2.5cm 2cm;
+        @bottom-center { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #666; }
+    }
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: #1a1a1a; line-height: 1.5; }
+    .header { border-bottom: 3px solid #003087; padding-bottom: 12pt; margin-bottom: 20pt; }
+    .header-logo { font-size: 18pt; font-weight: bold; color: #003087; }
+    .header-subtitle { font-size: 9pt; color: #666; margin-top: 4pt; }
+    .doc-title { font-size: 16pt; font-weight: bold; text-align: center; color: #003087; margin: 20pt 0 10pt 0; text-transform: uppercase; letter-spacing: 1pt; }
+    .doc-subtitle { font-size: 10pt; text-align: center; color: #555; margin-bottom: 24pt; }
+    .parties-box { border: 1px solid #ccc; padding: 12pt; margin-bottom: 20pt; background-color: #f9f9f9; }
+    .parties-box table { width: 100%; border-collapse: collapse; }
+    .parties-box td { padding: 4pt 8pt; vertical-align: top; }
+    .parties-box .label { font-weight: bold; color: #003087; width: 35%; font-size: 9pt; text-transform: uppercase; }
+    h1 { font-size: 13pt; color: #003087; border-bottom: 1px solid #003087; padding-bottom: 4pt; margin-top: 18pt; margin-bottom: 8pt; }
+    h2 { font-size: 11pt; color: #1a1a1a; margin-top: 12pt; margin-bottom: 6pt; font-weight: bold; }
+    p { margin: 0 0 8pt 0; text-align: justify; }
+    .clause { margin-bottom: 10pt; }
+    .clause-num { font-weight: bold; }
+    .highlight-box { border-left: 4pt solid #003087; padding: 8pt 12pt; background: #e8f0fe; margin: 10pt 0; }
+    .warning-box { border-left: 4pt solid #e65100; padding: 8pt 12pt; background: #fff3e0; margin: 10pt 0; }
+    .signature-section { margin-top: 36pt; border-top: 1px solid #ccc; padding-top: 20pt; }
+    .sig-table { width: 100%; border-collapse: collapse; }
+    .sig-table td { width: 45%; vertical-align: bottom; padding: 0 4pt; }
+    .sig-line { border-bottom: 1px solid #333; margin-bottom: 4pt; height: 24pt; }
+    .sig-label { font-size: 8pt; color: #666; }
+    .footer { margin-top: 24pt; border-top: 1px solid #ccc; padding-top: 8pt; font-size: 8pt; color: #888; text-align: center; }
+    .fca-badge { display: inline-block; background: #003087; color: #fff; padding: 2pt 8pt; border-radius: 3pt; font-size: 8pt; font-weight: bold; margin-left: 6pt; }
+    .regulated-banner { background: #003087; color: #fff; padding: 8pt 12pt; margin-bottom: 16pt; font-size: 9pt; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <div class="header-logo">{!companyName} <span class="fca-badge">FCA Regulated</span></div>
+    <div class="header-subtitle">Financial Conduct Authority Authorised Firm &bull; Firm Reference Number: {!agreement.FCA_Registration_Number__c}</div>
+</div>
+
+<!-- FCA Regulated Banner -->
+<div class="regulated-banner">
+    This firm is authorised and regulated by the Financial Conduct Authority.
+    This document constitutes your Client Agreement under FCA COBS rules.
+</div>
+
+<!-- Document Title -->
+<div class="doc-title">Client Agreement</div>
+<div class="doc-subtitle">Date: {!todayStr} &bull; Agreement Ref: {!agreement.Name}</div>
+
+<!-- Parties -->
+<div class="parties-box">
+    <table>
+        <tr>
+            <td class="label">Firm (We / Us):</td>
+            <td><strong>{!companyName}</strong><br/>{!companyAddress}<br/>
+                <apex:outputText rendered="{!NOT(ISBLANK(companyPhone))}">Tel: {!companyPhone}</apex:outputText>
+            </td>
+        </tr>
+        <tr>
+            <td class="label">Client (You):</td>
+            <td><strong>{!agreement.Counterparty_Name__c}</strong><br/>{!agreement.Counterparty_Address__c}</td>
+        </tr>
+        <tr>
+            <td class="label">Client Category:</td>
+            <td><strong>{!agreement.Client_Category__c}</strong></td>
+        </tr>
+        <tr>
+            <td class="label">Agreement Date:</td>
+            <td>{!effectiveDateStr}</td>
+        </tr>
+    </table>
+</div>
+
+<!-- 1. Introduction -->
+<h1>1. Introduction and Our Regulatory Status</h1>
+<p class="clause"><span class="clause-num">1.1</span> This Client Agreement (the "Agreement") sets out the basis on which <strong>{!companyName}</strong> ("the Firm", "we", "us") will provide financial services and activities to you (the "Client"). This Agreement is legally binding.</p>
+<p class="clause"><span class="clause-num">1.2</span> <strong>{!companyName}</strong> is authorised and regulated by the Financial Conduct Authority (FCA). Our Firm Reference Number (FRN) is <strong>{!agreement.FCA_Registration_Number__c}</strong>. You can verify our regulatory status at <em>www.fca.org.uk/register</em> or by calling the FCA Consumer Helpline on 0800 111 6768.</p>
+<p class="clause"><span class="clause-num">1.3</span> This Agreement is governed by FCA rules including the Conduct of Business Sourcebook (COBS) and the Client Assets Sourcebook (CASS). Applicable laws include the Financial Services and Markets Act 2000 (FSMA) and the Markets in Financial Instruments Directive (MiFID II).</p>
+
+<!-- 2. Client Categorisation -->
+<h1>2. Client Categorisation</h1>
+<div class="highlight-box">
+    <strong>Your FCA Classification: {!agreement.Client_Category__c}</strong><br/>
+    <apex:outputText rendered="{!agreement.Client_Category__c == 'Retail Client'}">
+        As a Retail Client you receive the highest level of regulatory protection available under FCA rules, including access to the Financial Ombudsman Service (FOS) and the Financial Services Compensation Scheme (FSCS).
+    </apex:outputText>
+    <apex:outputText rendered="{!agreement.Client_Category__c == 'Professional Client'}">
+        As a Professional Client you are presumed to possess the experience, knowledge and expertise to make your own investment decisions and properly assess risks. You receive fewer protections than Retail Clients.
+    </apex:outputText>
+    <apex:outputText rendered="{!agreement.Client_Category__c == 'Eligible Counterparty'}">
+        As an Eligible Counterparty, the lowest level of FCA protections apply. Key protections including best execution and suitability requirements are disapplied.
+    </apex:outputText>
+</div>
+<p class="clause"><span class="clause-num">2.1</span> You have the right to request a different categorisation. However, we reserve the right to refuse such a request. Changing your categorisation may impact the level of protection you receive.</p>
+
+<!-- 3. Services -->
+<h1>3. Services We Will Provide</h1>
+<p class="clause"><span class="clause-num">3.1</span> Subject to this Agreement, we agree to provide the following services:</p>
+<div class="highlight-box">
+    <apex:outputText value="{!agreement.Services_Description__c}"/>
+</div>
+<p class="clause"><span class="clause-num">3.2</span> All services will be provided in accordance with your investment objectives, risk profile and financial circumstances as assessed by us from time to time.</p>
+<p class="clause"><span class="clause-num">3.3</span> We will not provide services which fall outside the scope of our FCA authorisation. Services outside our regulatory permissions will be clearly identified.</p>
+
+<!-- 4. Best Execution -->
+<h1>4. Order Execution and Best Execution</h1>
+<p class="clause"><span class="clause-num">4.1</span> Where we execute orders on your behalf, we will take all sufficient steps to obtain the best possible result for you, taking into account price, costs, speed, likelihood of execution and settlement, size, nature and any other relevant consideration in accordance with our Order Execution Policy.</p>
+<p class="clause"><span class="clause-num">4.2</span> Our Order Execution Policy is available on request and on our website. By entering into this Agreement you consent to our Order Execution Policy.</p>
+
+<!-- 5. Conflicts of Interest -->
+<h1>5. Conflicts of Interest</h1>
+<p class="clause"><span class="clause-num">5.1</span> We have a Conflicts of Interest Policy which identifies circumstances that may give rise to conflicts of interest and sets out the procedures we follow to manage such conflicts. A summary is available on request.</p>
+<p class="clause"><span class="clause-num">5.2</span> If we become aware of a conflict that we cannot appropriately manage, we will disclose this to you before proceeding.</p>
+
+<!-- 6. Charges and Fees -->
+<h1>6. Charges, Fees and Remuneration</h1>
+<p class="clause"><span class="clause-num">6.1</span> Our charges and fees are set out in the separate Fee Schedule provided to you. All fees are inclusive of VAT where applicable unless otherwise stated.</p>
+<p class="clause"><span class="clause-num">6.2</span> We may receive commissions or other benefits from third parties in relation to services provided to you. We will disclose the nature and amount (or basis of calculation) of all such benefits to you as required by FCA rules.</p>
+<apex:outputText rendered="{!agreement.Contract_Value__c != null}">
+<p class="clause"><span class="clause-num">6.3</span> The estimated total contract value is <strong>£<apex:outputField value="{!agreement.Contract_Value__c}"/></strong>.</p>
+</apex:outputText>
+
+<!-- 7. Client Money -->
+<h1>7. Client Money and Assets (CASS)</h1>
+<p class="clause"><span class="clause-num">7.1</span> Where we hold client money on your behalf, we will do so in accordance with the FCA's Client Assets Sourcebook (CASS). Client money is held separately from the Firm's own money in dedicated client bank accounts.</p>
+<p class="clause"><span class="clause-num">7.2</span> Client money held by us is protected by the Financial Services Compensation Scheme (FSCS) up to the applicable limit in the event of our insolvency.</p>
+
+<!-- 8. Complaints -->
+<h1>8. Complaints Handling</h1>
+<p class="clause"><span class="clause-num">8.1</span> If you are dissatisfied with our services, please contact us in the first instance. Our Complaints Procedure is available on request or on our website.</p>
+<p class="clause"><span class="clause-num">8.2</span> If your complaint is not resolved to your satisfaction, you may be eligible to refer it to the Financial Ombudsman Service (FOS). The FOS can be contacted at: The Financial Ombudsman Service, Exchange Tower, London, E14 9SR. Tel: 0800 023 4567. Website: www.financial-ombudsman.org.uk</p>
+
+<!-- 9. Risk Warning -->
+<h1>9. Risk Warnings</h1>
+<div class="warning-box">
+    <strong>Important Risk Warning:</strong> The value of investments can go down as well as up. Past performance is not a reliable guide to future performance. You may get back less than you invest. Tax treatment depends on individual circumstances and may be subject to change in the future.
+</div>
+<p class="clause"><span class="clause-num">9.1</span> Before entering into any transaction, you should ensure that you understand the nature and extent of the risks involved and that such transaction is appropriate for your financial situation, objectives and risk tolerance.</p>
+
+<!-- 10. Termination -->
+<h1>10. Duration and Termination</h1>
+<p class="clause"><span class="clause-num">10.1</span> This Agreement shall commence on <strong>{!effectiveDateStr}</strong> and continue until terminated.</p>
+<apex:outputText rendered="{!agreement.Expiry_Date__c != null}">
+<p class="clause"><span class="clause-num">10.2</span> This Agreement is scheduled to expire on <strong>{!expiryDateStr}</strong> unless renewed in writing by both parties.</p>
+</apex:outputText>
+<p class="clause"><span class="clause-num">10.3</span> Either party may terminate this Agreement by giving not less than <strong>{!agreement.Notice_Period_Days__c} days'</strong> written notice to the other party. Termination does not affect any rights or obligations accrued prior to the date of termination.</p>
+
+<!-- 11. Data Protection -->
+<h1>11. Data Protection</h1>
+<p class="clause"><span class="clause-num">11.1</span> We process your personal data as Data Controller in accordance with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018. Our full Privacy Notice is available on our website.</p>
+<p class="clause"><span class="clause-num">11.2</span> We will share your information with the FCA and other regulatory bodies as required by law.</p>
+
+<!-- 12. Governing Law -->
+<h1>12. Governing Law and Jurisdiction</h1>
+<p class="clause"><span class="clause-num">12.1</span> This Agreement and any dispute or claim arising out of or in connection with it shall be governed by the laws of <strong>{!agreement.Governing_Law__c}</strong>.</p>
+<p class="clause"><span class="clause-num">12.2</span> The parties irrevocably agree that the courts of {!agreement.Governing_Law__c} shall have exclusive jurisdiction to settle any dispute or claim.</p>
+
+<!-- Special Terms -->
+<apex:outputText rendered="{!NOT(ISBLANK(agreement.Special_Terms__c))}">
+<h1>13. Special Terms</h1>
+<p>{!agreement.Special_Terms__c}</p>
+</apex:outputText>
+
+<!-- Signature Block -->
+<div class="signature-section">
+    <h1>Signatures</h1>
+    <p>By signing below, both parties agree to be bound by the terms of this Client Agreement.</p>
+    <br/>
+    <table class="sig-table">
+        <tr>
+            <td>
+                <div class="sig-line"></div>
+                <div class="sig-label">Signed for and on behalf of <strong>{!companyName}</strong></div>
+                <br/>
+                <div class="sig-label">Name: {!agreement.Signatory_Name__c}</div>
+                <div class="sig-label">Title: {!agreement.Signatory_Title__c}</div>
+                <div class="sig-label">Date: ___________________________</div>
+            </td>
+            <td></td>
+            <td>
+                <div class="sig-line"></div>
+                <div class="sig-label">Signed by the Client: <strong>{!agreement.Counterparty_Name__c}</strong></div>
+                <br/>
+                <div class="sig-label">Name: ___________________________</div>
+                <div class="sig-label">Title: ___________________________</div>
+                <div class="sig-label">Date: ___________________________</div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    {!companyName} &bull; FRN: {!agreement.FCA_Registration_Number__c} &bull; Authorised and Regulated by the Financial Conduct Authority<br/>
+    Agreement Reference: {!agreement.Name} &bull; Version: {!agreement.Template_Version__c} &bull; Generated: {!todayStr}
+</div>
+
+</body>
+</apex:page>

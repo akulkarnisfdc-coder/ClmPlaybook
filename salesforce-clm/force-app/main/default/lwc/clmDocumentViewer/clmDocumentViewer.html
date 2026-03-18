@@ -1,0 +1,123 @@
+<template>
+    <lightning-card title="Agreement Documents" icon-name="doctype:pdf">
+
+        <!-- Generate button -->
+        <div slot="actions">
+            <lightning-button
+                label="Generate Document"
+                variant="brand"
+                icon-name="utility:new_direct_message"
+                onclick={handleGenerate}
+                disabled={isGenerating}
+            ></lightning-button>
+        </div>
+
+        <div class="slds-var-p-around_medium">
+
+            <!-- Loading state -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading documents..." size="small"></lightning-spinner>
+            </template>
+
+            <!-- Generating state -->
+            <template if:true={isGenerating}>
+                <div class="slds-text-align_center slds-var-p-around_medium">
+                    <lightning-spinner alternative-text="Generating..." size="medium"></lightning-spinner>
+                    <p class="slds-text-body_regular slds-var-m-top_small">Generating document from template...</p>
+                </div>
+            </template>
+
+            <!-- Document list -->
+            <template if:false={isLoading}>
+                <template if:false={isGenerating}>
+                    <template if:true={hasDocuments}>
+                        <ul class="slds-has-dividers_top-space">
+                            <template for:each={documents} for:item="doc">
+                                <li key={doc.id} class="slds-item document-row">
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <div class="slds-col slds-grow">
+                                            <lightning-icon
+                                                icon-name="doctype:pdf"
+                                                size="small"
+                                                class="slds-var-m-right_small"
+                                            ></lightning-icon>
+                                            <span class="slds-text-body_regular">{doc.title}</span>
+                                            <p class="slds-text-body_small slds-var-m-top_xx-small doc-date">{doc.createdDate}</p>
+                                        </div>
+                                        <div class="slds-col slds-no-flex">
+                                            <lightning-button-group>
+                                                <lightning-button-icon
+                                                    icon-name="utility:preview"
+                                                    tooltip="Preview"
+                                                    onclick={handlePreview}
+                                                    data-id={doc.id}
+                                                    variant="border-filled"
+                                                ></lightning-button-icon>
+                                                <lightning-button-icon
+                                                    icon-name="utility:download"
+                                                    tooltip="Download PDF"
+                                                    onclick={handleDownload}
+                                                    data-url={doc.downloadUrl}
+                                                    variant="border-filled"
+                                                ></lightning-button-icon>
+                                            </lightning-button-group>
+                                        </div>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+
+                    <template if:false={hasDocuments}>
+                        <div class="slds-text-align_center slds-var-p-around_medium empty-state">
+                            <lightning-icon icon-name="utility:file" size="large" class="slds-var-m-bottom_small"></lightning-icon>
+                            <p class="slds-text-heading_small">No documents generated yet</p>
+                            <p class="slds-text-body_regular slds-var-m-top_x-small">
+                                Click "Generate Document" to create a PDF from the {agreementType} template.
+                            </p>
+                        </div>
+                    </template>
+                </template>
+            </template>
+
+            <!-- Error -->
+            <template if:true={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-var-m-top_small" role="alert">
+                    <lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-var-m-right_x-small"></lightning-icon>
+                    {errorMessage}
+                </div>
+            </template>
+
+            <!-- Document preview modal -->
+            <template if:true={showPreviewModal}>
+                <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container preview-modal">
+                        <header class="slds-modal__header">
+                            <lightning-button-icon
+                                icon-name="utility:close"
+                                onclick={closePreview}
+                                class="slds-modal__close"
+                                variant="bare-inverse"
+                                size="large"
+                            ></lightning-button-icon>
+                            <h2 class="slds-text-heading_medium">Document Preview</h2>
+                        </header>
+                        <div class="slds-modal__content">
+                            <iframe src={previewUrl} class="document-iframe" title="Document Preview"></iframe>
+                        </div>
+                        <footer class="slds-modal__footer">
+                            <lightning-button label="Close" onclick={closePreview}></lightning-button>
+                            <lightning-button
+                                label="Download"
+                                variant="brand"
+                                icon-name="utility:download"
+                                onclick={handleDownloadCurrent}
+                            ></lightning-button>
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

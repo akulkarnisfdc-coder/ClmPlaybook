@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FCA_Agreement</fullName>
+    <active>true</active>
+    <description>FCA Client Agreement</description>
+    <label>FCA Agreement</label>
+</RecordType>

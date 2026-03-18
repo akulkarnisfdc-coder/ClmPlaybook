@@ -1,0 +1,69 @@
+<!-- SLA (Service Level Agreement) Template -->
+<apex:page controller="CLMAgreementController" renderAs="PDF" applyBodyTag="false" showHeader="false" sidebar="false" standardStylesheets="false">
+<head>
+<style type="text/css">
+    @page { size: A4; margin: 2.5cm 2cm; @bottom-center { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #666; } }
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: #1a1a1a; line-height: 1.5; }
+    .header { border-bottom: 3px solid #006064; padding-bottom: 12pt; margin-bottom: 16pt; }
+    .header-company { font-size: 16pt; font-weight: bold; color: #006064; }
+    .doc-title { font-size: 15pt; font-weight: bold; text-align: center; color: #006064; margin: 16pt 0 6pt 0; text-transform: uppercase; }
+    .doc-sub { font-size: 9pt; text-align: center; color: #555; margin-bottom: 20pt; }
+    .parties-box { border: 1px solid #80cbc4; padding: 12pt; margin-bottom: 16pt; background: #e0f2f1; }
+    .parties-table { width: 100%; border-collapse: collapse; }
+    .parties-table td { padding: 4pt 8pt; vertical-align: top; }
+    .parties-table .lbl { font-weight: bold; color: #006064; width: 30%; font-size: 9pt; }
+    h1 { font-size: 12pt; color: #006064; border-bottom: 1px solid #006064; padding-bottom: 3pt; margin-top: 16pt; margin-bottom: 8pt; }
+    p { margin: 0 0 7pt 0; text-align: justify; }
+    .clause-num { font-weight: bold; }
+    table.sla-metrics { width: 100%; border-collapse: collapse; margin: 8pt 0; }
+    table.sla-metrics th { background: #006064; color: #fff; padding: 5pt 8pt; text-align: left; font-size: 9pt; }
+    table.sla-metrics td { padding: 4pt 8pt; border: 1px solid #ccc; font-size: 9pt; }
+    .sig-table { width: 100%; margin-top: 30pt; border-collapse: collapse; }
+    .sig-table td { width: 45%; vertical-align: bottom; padding: 0 6pt; }
+    .sig-line { border-bottom: 1px solid #333; height: 24pt; margin-bottom: 4pt; }
+    .sig-label { font-size: 8pt; color: #666; }
+    .footer { margin-top: 20pt; border-top: 1px solid #ccc; padding-top: 6pt; font-size: 8pt; color: #888; text-align: center; }
+</style>
+</head>
+<body>
+<div class="header"><div class="header-company">{!companyName}</div><div style="font-size: 9pt; color: #444;">{!companyAddress}</div></div>
+<div class="doc-title">Service Level Agreement</div>
+<div class="doc-sub">Ref: {!agreement.Name} &bull; Effective: {!effectiveDateStr}</div>
+<div class="parties-box">
+    <table class="parties-table">
+        <tr><td class="lbl">Service Provider:</td><td><strong>{!companyName}</strong><br/>{!companyAddress}</td></tr>
+        <tr><td class="lbl">Customer:</td><td><strong>{!agreement.Counterparty_Name__c}</strong><br/>{!agreement.Counterparty_Address__c}</td></tr>
+        <tr><td class="lbl">Term:</td><td>{!effectiveDateStr} to {!expiryDateStr}</td></tr>
+    </table>
+</div>
+<h1>1. Services</h1>
+<p>{!agreement.Services_Description__c}</p>
+<h1>2. Service Level Metrics</h1>
+<table class="sla-metrics">
+    <tr><th>Metric</th><th>Target</th><th>Measurement Period</th><th>Remedy (if breach)</th></tr>
+    <tr><td>System Uptime</td><td>99.9%</td><td>Monthly</td><td>Service credit 10%</td></tr>
+    <tr><td>Incident Response (Critical)</td><td>1 hour</td><td>Per incident</td><td>Service credit 5%</td></tr>
+    <tr><td>Incident Resolution (Critical)</td><td>4 hours</td><td>Per incident</td><td>Service credit 10%</td></tr>
+    <tr><td>Incident Response (High)</td><td>4 hours</td><td>Per incident</td><td>Service credit 2%</td></tr>
+    <tr><td>Support Ticket Response</td><td>1 business day</td><td>Per ticket</td><td>Service credit 1%</td></tr>
+</table>
+<h1>3. Service Credits</h1>
+<p><span class="clause-num">3.1</span> Service credits are the Customer's sole remedy for service level failures. Credits are applied to future invoices and do not constitute a refund.</p>
+<p><span class="clause-num">3.2</span> Maximum monthly service credits: 30% of monthly fees.</p>
+<h1>4. Exclusions</h1>
+<p>SLA obligations do not apply to: (a) scheduled maintenance; (b) force majeure events; (c) issues caused by Customer's infrastructure or third-party services; (d) Customer's failure to follow Provider guidance.</p>
+<h1>5. Reporting</h1>
+<p>Provider shall deliver monthly SLA performance reports within 5 business days of month end.</p>
+<h1>6. Governing Law</h1>
+<p>This Agreement is governed by the laws of <strong>{!agreement.Governing_Law__c}</strong>.</p>
+<apex:outputText rendered="{!NOT(ISBLANK(agreement.Special_Terms__c))}"><h1>7. Special Terms</h1><p>{!agreement.Special_Terms__c}</p></apex:outputText>
+<table class="sig-table">
+    <tr>
+        <td><div class="sig-line"></div><div class="sig-label">For <strong>{!companyName}</strong></div><br/><div class="sig-label">Name: {!agreement.Signatory_Name__c} &nbsp;&nbsp; Title: {!agreement.Signatory_Title__c}</div><div class="sig-label">Date: ___________________________</div></td>
+        <td></td>
+        <td><div class="sig-line"></div><div class="sig-label">For <strong>{!agreement.Counterparty_Name__c}</strong></div><br/><div class="sig-label">Name: ___________________________ &nbsp;&nbsp; Title: _______________</div><div class="sig-label">Date: ___________________________</div></td>
+    </tr>
+</table>
+<div class="footer">{!companyName} &bull; SLA &bull; Ref: {!agreement.Name} &bull; Generated: {!todayStr}</div>
+</body>
+</apex:page>

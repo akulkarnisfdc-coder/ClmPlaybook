@@ -1,0 +1,23 @@
+.document-row {
+    padding: 0.75rem 0;
+}
+
+.doc-date {
+    color: #706e6b;
+    font-size: 0.75rem;
+}
+
+.empty-state {
+    color: #706e6b;
+}
+
+.preview-modal .slds-modal__container {
+    width: 80%;
+    max-width: 1000px;
+}
+
+.document-iframe {
+    width: 100%;
+    height: 70vh;
+    border: none;
+}

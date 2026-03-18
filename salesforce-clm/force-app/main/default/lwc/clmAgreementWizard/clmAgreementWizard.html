@@ -1,0 +1,379 @@
+<template>
+    <lightning-card title="New CLM Agreement" icon-name="standard:contract">
+        <!-- Progress Indicator -->
+        <div class="slds-var-p-around_medium">
+            <lightning-progress-indicator
+                current-step={currentStep}
+                type="base"
+                has-error={hasError}
+            >
+                <lightning-progress-step label="Agreement Type" value="step1"></lightning-progress-step>
+                <lightning-progress-step label="Account &amp; Parties" value="step2"></lightning-progress-step>
+                <lightning-progress-step label="Agreement Details" value="step3"></lightning-progress-step>
+                <lightning-progress-step label="Review &amp; Generate" value="step4"></lightning-progress-step>
+            </lightning-progress-indicator>
+        </div>
+
+        <!-- STEP 1: Select Agreement Type (Record Type) -->
+        <template if:true={isStep1}>
+            <div class="slds-var-p-around_medium">
+                <h2 class="slds-text-heading_medium slds-var-m-bottom_medium">Select Agreement Type</h2>
+                <p class="slds-text-body_regular slds-var-m-bottom_large">
+                    Choose the type of agreement to create. Each type uses a dedicated template automatically populated with your account data.
+                </p>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <template for:each={recordTypes} for:item="rt">
+                        <div key={rt.developerName} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-var-p-around_x-small">
+                            <div
+                                class={rt.cardClass}
+                                onclick={handleRecordTypeSelect}
+                                data-id={rt.developerName}
+                                data-rtid={rt.id}
+                                data-name={rt.name}
+                            >
+                                <lightning-icon icon-name={rt.icon} size="medium" class="slds-var-m-bottom_small"></lightning-icon>
+                                <h3 class="slds-text-heading_small">{rt.name}</h3>
+                                <p class="slds-text-body_small slds-var-m-top_x-small">{rt.description}</p>
+                                <template if:true={rt.selected}>
+                                    <lightning-icon icon-name="utility:check" size="small" variant="success" class="record-type-check"></lightning-icon>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- STEP 2: Account & Parties -->
+        <template if:true={isStep2}>
+            <div class="slds-var-p-around_medium">
+                <h2 class="slds-text-heading_medium slds-var-m-bottom_medium">Account &amp; Parties</h2>
+
+                <!-- Account Search -->
+                <div class="slds-form-element slds-var-m-bottom_medium">
+                    <label class="slds-form-element__label">
+                        <abbr class="slds-required" title="required">*</abbr> Account (Company)
+                    </label>
+                    <div class="slds-form-element__control">
+                        <lightning-lookup
+                            label="Account"
+                            field-name="Account__c"
+                            target-object-api-name="Account"
+                            value={selectedAccountId}
+                            onchange={handleAccountChange}
+                            required
+                        ></lightning-lookup>
+                    </div>
+                </div>
+
+                <!-- Account Address Preview (auto-populated) -->
+                <template if:true={selectedAccount}>
+                    <div class="slds-box slds-box_x-small slds-var-m-bottom_medium address-preview">
+                        <h4 class="slds-text-heading_small slds-var-m-bottom_x-small">
+                            <lightning-icon icon-name="utility:check" size="x-small" variant="success"></lightning-icon>
+                            Auto-populated from Account
+                        </h4>
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-2">
+                                <p class="field-label">Company Name</p>
+                                <p class="field-value">{selectedAccount.Name}</p>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <p class="field-label">Company Address</p>
+                                <p class="field-value">{formattedAccountAddress}</p>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Counterparty -->
+                <lightning-input
+                    label="Counterparty Name"
+                    value={formData.counterpartyName}
+                    onchange={handleFieldChange}
+                    data-field="counterpartyName"
+                    class="slds-var-m-bottom_small"
+                ></lightning-input>
+                <lightning-textarea
+                    label="Counterparty Address"
+                    value={formData.counterpartyAddress}
+                    onchange={handleFieldChange}
+                    data-field="counterpartyAddress"
+                    max-length="1000"
+                    class="slds-var-m-bottom_small"
+                ></lightning-textarea>
+            </div>
+        </template>
+
+        <!-- STEP 3: Agreement Details -->
+        <template if:true={isStep3}>
+            <div class="slds-var-p-around_medium">
+                <h2 class="slds-text-heading_medium slds-var-m-bottom_medium">Agreement Details</h2>
+
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            type="date"
+                            label="Effective Date"
+                            value={formData.effectiveDate}
+                            onchange={handleFieldChange}
+                            data-field="effectiveDate"
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            type="date"
+                            label="Expiry Date"
+                            value={formData.expiryDate}
+                            onchange={handleFieldChange}
+                            data-field="expiryDate"
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox
+                            label="Governing Law"
+                            value={formData.governingLaw}
+                            options={governingLawOptions}
+                            onchange={handleFieldChange}
+                            data-field="governingLaw"
+                        ></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            type="number"
+                            label="Contract Value (£)"
+                            value={formData.contractValue}
+                            onchange={handleFieldChange}
+                            data-field="contractValue"
+                            formatter="currency"
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            label="Signatory Name"
+                            value={formData.signatoryName}
+                            onchange={handleFieldChange}
+                            data-field="signatoryName"
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            label="Signatory Title"
+                            value={formData.signatoryTitle}
+                            onchange={handleFieldChange}
+                            data-field="signatoryTitle"
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            type="number"
+                            label="Notice Period (Days)"
+                            value={formData.noticePeriodDays}
+                            onchange={handleFieldChange}
+                            data-field="noticePeriodDays"
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            type="number"
+                            label="Liability Cap (£)"
+                            value={formData.liabilityCap}
+                            onchange={handleFieldChange}
+                            data-field="liabilityCap"
+                            formatter="currency"
+                        ></lightning-input>
+                    </div>
+                </div>
+
+                <!-- FCA-specific fields -->
+                <template if:true={isFCAType}>
+                    <div class="slds-box slds-box_x-small slds-var-m-top_medium fca-fields">
+                        <h3 class="slds-text-heading_small slds-var-m-bottom_small">FCA-Specific Fields</h3>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input
+                                    label="FCA Registration Number (FRN)"
+                                    value={formData.fcaRegistrationNumber}
+                                    onchange={handleFieldChange}
+                                    data-field="fcaRegistrationNumber"
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-combobox
+                                    label="Client Category"
+                                    value={formData.clientCategory}
+                                    options={clientCategoryOptions}
+                                    onchange={handleFieldChange}
+                                    data-field="clientCategory"
+                                ></lightning-combobox>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- DPA-specific fields -->
+                <template if:true={isDPAType}>
+                    <div class="slds-box slds-box_x-small slds-var-m-top_medium dpa-fields">
+                        <h3 class="slds-text-heading_small slds-var-m-bottom_small">DPA-Specific Fields</h3>
+                        <lightning-input
+                            label="Data Controller Name"
+                            value={formData.dataControllerName}
+                            onchange={handleFieldChange}
+                            data-field="dataControllerName"
+                        ></lightning-input>
+                    </div>
+                </template>
+
+                <lightning-textarea
+                    label="Services Description"
+                    value={formData.servicesDescription}
+                    onchange={handleFieldChange}
+                    data-field="servicesDescription"
+                    max-length="32768"
+                    class="slds-var-m-top_medium"
+                ></lightning-textarea>
+                <lightning-textarea
+                    label="Special Terms (optional)"
+                    value={formData.specialTerms}
+                    onchange={handleFieldChange}
+                    data-field="specialTerms"
+                    max-length="32768"
+                    class="slds-var-m-top_small"
+                ></lightning-textarea>
+            </div>
+        </template>
+
+        <!-- STEP 4: Review & Generate -->
+        <template if:true={isStep4}>
+            <div class="slds-var-p-around_medium">
+                <h2 class="slds-text-heading_medium slds-var-m-bottom_medium">Review &amp; Generate</h2>
+
+                <template if:false={isGenerating}>
+                    <template if:false={isGenerated}>
+                        <!-- Review Summary -->
+                        <div class="slds-box slds-box_x-small review-summary">
+                            <div class="slds-grid slds-wrap slds-gutters">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p class="field-label">Agreement Type</p>
+                                    <p class="field-value">{selectedRecordTypeName}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p class="field-label">Company Name</p>
+                                    <p class="field-value">{selectedAccount.Name}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p class="field-label">Company Address</p>
+                                    <p class="field-value">{formattedAccountAddress}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p class="field-label">Counterparty</p>
+                                    <p class="field-value">{formData.counterpartyName}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p class="field-label">Effective Date</p>
+                                    <p class="field-value">{formData.effectiveDate}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p class="field-label">Governing Law</p>
+                                    <p class="field-value">{formData.governingLaw}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p class="field-label">Signatory</p>
+                                    <p class="field-value">{formData.signatoryName} ({formData.signatoryTitle})</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p class="field-label">Template</p>
+                                    <p class="field-value">{templateInfo}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slds-var-m-top_medium slds-text-align_center">
+                            <lightning-button-icon
+                                icon-name="utility:preview"
+                                variant="border"
+                                tooltip="Preview document"
+                                onclick={handlePreview}
+                                class="slds-var-m-right_small"
+                            ></lightning-button-icon>
+                            <lightning-button
+                                label="Generate Document"
+                                variant="brand"
+                                icon-name="utility:download"
+                                onclick={handleGenerate}
+                            ></lightning-button>
+                        </div>
+                    </template>
+
+                    <!-- Success State -->
+                    <template if:true={isGenerated}>
+                        <div class="slds-illustration slds-illustration_small success-illustration">
+                            <lightning-icon icon-name="utility:success" size="large" variant="success"></lightning-icon>
+                            <h3 class="slds-text-heading_medium slds-var-m-top_medium">Document Generated Successfully!</h3>
+                            <p class="slds-var-m-top_small">
+                                Your {selectedRecordTypeName} has been created and a PDF document has been attached to the record.
+                            </p>
+                            <div class="slds-var-m-top_large">
+                                <lightning-button
+                                    label="View Agreement"
+                                    variant="brand"
+                                    onclick={handleViewAgreement}
+                                    class="slds-var-m-right_small"
+                                ></lightning-button>
+                                <lightning-button
+                                    label="Download PDF"
+                                    variant="neutral"
+                                    icon-name="utility:download"
+                                    onclick={handleDownloadPDF}
+                                ></lightning-button>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+
+                <!-- Loading / Generating State -->
+                <template if:true={isGenerating}>
+                    <div class="slds-text-align_center slds-var-p-around_large">
+                        <lightning-spinner alternative-text="Generating document..." size="large"></lightning-spinner>
+                        <p class="slds-text-heading_small slds-var-m-top_medium">Generating your document...</p>
+                        <p class="slds-text-body_regular">Applying {selectedRecordTypeName} template and merging account data.</p>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Error message -->
+        <template if:true={errorMessage}>
+            <div class="slds-var-p-horizontal_medium slds-var-p-bottom_small">
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-var-m-right_x-small"></lightning-icon>
+                    {errorMessage}
+                </div>
+            </div>
+        </template>
+
+        <!-- Navigation Footer -->
+        <div slot="footer" class="slds-grid slds-grid_align-spread">
+            <lightning-button
+                label="Back"
+                onclick={handleBack}
+                disabled={isFirstStep}
+            ></lightning-button>
+            <div>
+                <lightning-button
+                    label="Cancel"
+                    onclick={handleCancel}
+                    class="slds-var-m-right_small"
+                ></lightning-button>
+                <template if:false={isLastStep}>
+                    <lightning-button
+                        label="Next"
+                        variant="brand"
+                        onclick={handleNext}
+                        disabled={isNextDisabled}
+                    ></lightning-button>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,82 @@
+/* Record Type Card Grid */
+.record-type-card {
+    border: 2px solid #dddbda;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    background: #ffffff;
+    position: relative;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.record-type-card:hover {
+    border-color: #0176d3;
+    box-shadow: 0 4px 12px rgba(1, 118, 211, 0.15);
+    transform: translateY(-2px);
+}
+
+.record-type-card--selected {
+    border-color: #0176d3;
+    background: #f0f8ff;
+    box-shadow: 0 4px 12px rgba(1, 118, 211, 0.2);
+}
+
+.record-type-check {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+}
+
+/* Address preview box */
+.address-preview {
+    background: #f8f9fa;
+    border-left: 4px solid #4bca81;
+    border-radius: 0.25rem;
+}
+
+/* FCA / DPA specific field sections */
+.fca-fields {
+    background: #fff8e6;
+    border-left: 4px solid #ff9e2c;
+}
+
+.dpa-fields {
+    background: #f0f8ff;
+    border-left: 4px solid #0176d3;
+}
+
+/* Field label / value in review */
+.field-label {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin-bottom: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.field-value {
+    font-size: 0.875rem;
+    color: #080707;
+    margin-bottom: 0.75rem;
+}
+
+/* Review summary */
+.review-summary {
+    background: #f8f9fa;
+    border-radius: 0.5rem;
+}
+
+/* Success illustration */
+.success-illustration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+}
