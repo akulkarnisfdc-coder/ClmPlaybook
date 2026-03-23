@@ -1,0 +1,81 @@
+{
+  "id": "nda",
+  "name": "NDA Standard Playbook",
+  "description": "Standard playbook for Non-Disclosure Agreements covering mutual vs one-way protection, confidentiality scope, permitted disclosures, and key risk positions. Based on standard corporate NDA best practices.",
+  "version": "1.0.0",
+  "createdAt": "2025-01-01T00:00:00.000Z",
+  "updatedAt": "2025-01-01T00:00:00.000Z",
+  "isBuiltIn": true,
+  "clauses": [
+    {
+      "id": "nda_001",
+      "name": "Mutual vs One-Way NDA",
+      "description": "Determines whether the NDA provides reciprocal protection for both parties or only one-way protection for the disclosing party.",
+      "requirementText": "The NDA should be mutual (bilateral), obligating both parties to protect each other's confidential information on equivalent terms. One-way (unilateral) NDAs are only acceptable where the counterparty requires it and the asymmetric exposure is explicitly acknowledged and accepted. The NDA must clearly state which party or parties are bound by confidentiality obligations.",
+      "fallbackText": "This Agreement imposes mutual confidentiality obligations on both parties. Each party (as 'Receiving Party') agrees to protect the other party's (as 'Disclosing Party') Confidential Information on the terms set out herein. [If one-way: Only [Party A] is the Disclosing Party under this Agreement. [Party B] acknowledges that it will receive Confidential Information from [Party A] and agrees to protect such information in accordance with the terms of this Agreement.]",
+      "severity": "major",
+      "category": "governance",
+      "keywords": ["mutual", "one-way", "unilateral", "bilateral", "NDA", "non-disclosure", "reciprocal", "disclosing party", "receiving party", "confidentiality obligations"]
+    },
+    {
+      "id": "nda_002",
+      "name": "Confidentiality Term",
+      "description": "Specifies the duration of confidentiality obligations from the date of disclosure. Must be at least 2 years; 3 years is the standard position.",
+      "requirementText": "The confidentiality obligations must run for a minimum of 3 years from the date of disclosure of each item of Confidential Information (not from the date of the Agreement). A term shorter than 2 years is not acceptable under any circumstances. The contract must clearly state the duration and the date from which it is measured.",
+      "fallbackText": "The obligations of confidentiality set forth in this Agreement shall survive for a period of [3] years from the date on which the relevant Confidential Information was disclosed. [Fallback: The confidentiality obligations shall continue for a period of [2] years from the date of disclosure. The parties agree that this represents the minimum acceptable period of protection.]",
+      "severity": "major",
+      "category": "general",
+      "keywords": ["term", "duration", "period", "confidentiality period", "years", "expiration", "survive", "date of disclosure", "obligations"]
+    },
+    {
+      "id": "nda_003",
+      "name": "Scope of Confidential Information",
+      "description": "Defines what constitutes Confidential Information. Must be broad enough to cover all non-public disclosed information while excluding standard carve-outs.",
+      "requirementText": "The definition of Confidential Information must cover all non-public information disclosed by the Disclosing Party, whether in written, oral, electronic or any other form, and whether or not marked as confidential. The definition must include standard exclusions for: (a) information already in the public domain through no fault of the Receiving Party; (b) information independently developed by the Receiving Party without use of the Confidential Information; (c) information already known to the Receiving Party prior to disclosure; and (d) information received from a third party without restriction. The scope must not be so narrow as to create loopholes or so broad as to be unenforceable.",
+      "fallbackText": "'Confidential Information' means all non-public information disclosed by the Disclosing Party to the Receiving Party, in any form, including but not limited to technical data, trade secrets, business plans, financial information, and customer data. Confidential Information does not include information that: (i) is or becomes publicly available other than through breach of this Agreement; (ii) was already known to the Receiving Party prior to disclosure; (iii) is independently developed by the Receiving Party without reference to the Confidential Information; or (iv) is received from a third party not under any obligation of confidentiality.",
+      "severity": "major",
+      "category": "general",
+      "keywords": ["confidential information", "definition", "scope", "non-public", "disclosed", "exclusion", "carve-out", "public domain", "independently developed", "trade secret"]
+    },
+    {
+      "id": "nda_004",
+      "name": "Permitted Disclosures",
+      "description": "Defines the limited circumstances in which the Receiving Party may disclose Confidential Information to third parties. Must not permit disclosure to competitors under any framing.",
+      "requirementText": "Permitted disclosures must be limited strictly to: (1) disclosures required by applicable law, court order or regulatory requirement (with prior written notice to the Disclosing Party where legally permissible); (2) disclosures to affiliates, directors, officers and employees who have a need to know and are bound by equivalent confidentiality obligations; and (3) disclosures to professional advisors (lawyers, accountants, consultants) bound by professional or contractual confidentiality. Disclosure to competitors is strictly prohibited under any framing or circumstance, including where the competitor acts as an advisor or sub-contractor.",
+      "fallbackText": "The Receiving Party may disclose Confidential Information only: (a) to the extent required by applicable law, regulation or court order, provided that the Receiving Party gives the Disclosing Party prompt prior written notice (to the extent permitted by law) and reasonably cooperates with any effort by the Disclosing Party to seek a protective order; (b) to its affiliates, officers, directors, employees and professional advisers who need to know such information for the purpose of this Agreement and who are bound by written confidentiality obligations no less protective than those in this Agreement. The Receiving Party shall not disclose Confidential Information to any competitor of the Disclosing Party.",
+      "severity": "critical",
+      "category": "governance",
+      "keywords": ["permitted disclosure", "permitted", "disclosure", "legal requirement", "court order", "affiliates", "advisors", "employees", "need to know", "exceptions", "competitors", "prohibited"]
+    },
+    {
+      "id": "nda_005",
+      "name": "Return / Destruction of Information",
+      "description": "Obligation on the Receiving Party to return or certifiably destroy all Confidential Information upon request or termination. Return or destruction must occur within 30 days.",
+      "requirementText": "Upon written request by the Disclosing Party, or upon expiry or termination of the Agreement, the Receiving Party must promptly return or certifiably destroy all Confidential Information (including all copies, notes and extracts) within 30 days. The Receiving Party must provide written certification of destruction if requested. Retention of backup copies in automated systems is permissible only where technically unavoidable, subject to continued confidentiality obligations.",
+      "fallbackText": "Upon written request by the Disclosing Party, or upon termination or expiry of this Agreement, the Receiving Party shall, within [30] days: (a) return to the Disclosing Party all Confidential Information and all copies thereof in its possession or control; or (b) destroy all such Confidential Information and certify in writing to the Disclosing Party that it has done so. [Fallback: The parties agree that a period of up to 60 days for return or destruction is acceptable provided written certification is provided upon completion.]",
+      "severity": "major",
+      "category": "operational",
+      "keywords": ["return", "destruction", "destroy", "certify", "deletion", "copies", "30 days", "written certification", "upon request", "termination"]
+    },
+    {
+      "id": "nda_006",
+      "name": "Governing Law",
+      "description": "Specifies the law governing the NDA and the jurisdiction for dispute resolution. Should favour the company's home jurisdiction.",
+      "requirementText": "The NDA must specify a governing law. The standard position is the law of the state where the company is headquartered (e.g. Delaware). A counterparty's US state jurisdiction is acceptable as a fallback where necessary, but non-US governing law requires Legal approval. The choice of governing law must not expose the company to materially more expensive or uncertain litigation than its home jurisdiction.",
+      "fallbackText": "This Agreement shall be governed by and construed in accordance with the laws of the State of [Delaware / Company HQ State], without regard to its conflict of law principles. [Fallback: If counterparty requires their US jurisdiction: This Agreement shall be governed by and construed in accordance with the laws of the State of [Counterparty's US State]. The parties submit to the exclusive jurisdiction of the courts of that state for the resolution of any disputes arising under this Agreement.]",
+      "severity": "major",
+      "category": "governance",
+      "keywords": ["governing law", "jurisdiction", "Delaware", "applicable law", "choice of law", "construed", "dispute", "courts", "law of the state"]
+    },
+    {
+      "id": "nda_007",
+      "name": "Limitation of Liability in NDA",
+      "description": "Limitation of liability clauses are non-standard in NDAs and should be excluded. If included, they must be mutual and capped.",
+      "requirementText": "Limitation of liability provisions are not standard in NDAs and their inclusion should be flagged for Legal review. If a limitation of liability clause is present, it must be: (a) mutual — applying equally to both parties; and (b) capped at a maximum of $500,000 or the equivalent in local currency. One-sided limitation of liability provisions, or any uncapped limitation, in an NDA are unacceptable.",
+      "fallbackText": "[ Standard position: No limitation of liability clause should appear in an NDA. Flag for Legal review if counterparty insists. ] [Fallback if inclusion required: Notwithstanding any other provision of this Agreement, neither party's total aggregate liability to the other under or in connection with this Agreement shall exceed $500,000 (five hundred thousand US dollars). This limitation applies mutually and equally to both parties.]",
+      "severity": "major",
+      "category": "liability",
+      "keywords": ["limitation of liability", "liability cap", "cap", "aggregate liability", "mutual", "one-sided", "exclusion", "maximum liability", "NDA liability"]
+    }
+  ]
+}

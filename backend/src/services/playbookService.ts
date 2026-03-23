@@ -25,7 +25,7 @@ export function getAllPlaybooks(): Playbook[] {
   const playbooks: Playbook[] = [];
 
   // Built-in playbooks
-  const builtInFiles = ['fca-playbook.json', 'dpa-playbook.json'];
+  const builtInFiles = ['fca-playbook.json', 'dpa-playbook.json', 'nda-playbook.json', 'msa-playbook.json'];
   for (const file of builtInFiles) {
     const p = readPlaybookFile(path.join(DATA_DIR, file));
     if (p) playbooks.push(p);
@@ -47,7 +47,7 @@ export function getPlaybookById(id: string): Playbook | null {
   ensureDirs();
 
   // Try built-in first
-  const builtInFiles = ['fca-playbook.json', 'dpa-playbook.json'];
+  const builtInFiles = ['fca-playbook.json', 'dpa-playbook.json', 'nda-playbook.json', 'msa-playbook.json'];
   for (const file of builtInFiles) {
     const p = readPlaybookFile(path.join(DATA_DIR, file));
     if (p && p.id === id) return p;

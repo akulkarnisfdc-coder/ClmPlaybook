@@ -1,0 +1,101 @@
+{
+  "id": "msa",
+  "name": "MSA Standard Playbook",
+  "description": "Standard playbook for Master Service Agreements covering liability, indemnification, IP ownership, payment terms, renewal, termination, SLAs, data protection, and dispute resolution. Based on standard corporate MSA best practices.",
+  "version": "1.0.0",
+  "createdAt": "2025-01-01T00:00:00.000Z",
+  "updatedAt": "2025-01-01T00:00:00.000Z",
+  "isBuiltIn": true,
+  "clauses": [
+    {
+      "id": "msa_001",
+      "name": "Limitation of Liability",
+      "description": "Caps the maximum aggregate liability of each party. The cap must be at least 12 months of fees paid in the prior 12 months. An uncapped liability provision is never acceptable.",
+      "requirementText": "The contract must include a mutual limitation of liability. The aggregate liability cap must be set at 12 months of fees paid or payable in the 12 months preceding the event giving rise to the claim. The minimum acceptable cap is 6 months of fees — an uncapped liability position is never acceptable under any circumstances. Exclusions for consequential, indirect, special and punitive damages must be mutual and apply to both parties equally. Carve-outs from the cap (e.g. for fraud, wilful misconduct, death/personal injury, IP indemnity, data protection breach) are acceptable where they apply to both parties on equivalent terms.",
+      "fallbackText": "Each party's total aggregate liability to the other under or in connection with this Agreement (whether in contract, tort, negligence or otherwise) shall not exceed the total fees paid or payable by Customer to Supplier in the 12-month period immediately preceding the event giving rise to the claim. Neither party shall be liable for any indirect, special, incidental, consequential, punitive or exemplary damages. [Fallback minimum: The aggregate liability cap shall be no less than the total fees paid in the 6-month period preceding the claim. This minimum cap is non-negotiable.]",
+      "severity": "critical",
+      "category": "liability",
+      "keywords": ["limitation of liability", "liability cap", "aggregate", "12 months", "fees", "consequential", "indirect", "punitive", "special damages", "cap", "uncapped", "maximum liability"]
+    },
+    {
+      "id": "msa_002",
+      "name": "Indemnification",
+      "description": "Defines each party's obligation to indemnify the other. Must be mutual and limited to each party's own breach and IP infringement. Blanket or one-sided indemnities are not acceptable.",
+      "requirementText": "The indemnification provisions must be mutual, with each party indemnifying the other only for: (a) that party's own material breach of the Agreement; and (b) that party's own infringement of a third party's intellectual property rights. Blanket indemnities (covering all third-party claims without limitation), one-sided indemnities (where only one party indemnifies), and indemnities that extend to a party's own negligence or wilful misconduct of the indemnitee are not acceptable. The indemnification procedure (notice, cooperation, control of defence) must be clearly specified.",
+      "fallbackText": "Each party ('Indemnifying Party') shall indemnify, defend and hold harmless the other party ('Indemnified Party') and its affiliates, officers, directors and employees from and against any third-party claims, damages, losses and expenses (including reasonable legal fees) arising from: (a) the Indemnifying Party's material breach of this Agreement; or (b) the Indemnifying Party's infringement of any third party's intellectual property rights. The Indemnified Party shall: (i) promptly notify the Indemnifying Party of any claim; (ii) give the Indemnifying Party sole control of the defence; and (iii) provide reasonable assistance. The Indemnifying Party shall not settle any claim that imposes liability on the Indemnified Party without prior written consent.",
+      "severity": "critical",
+      "category": "liability",
+      "keywords": ["indemnification", "indemnity", "indemnify", "mutual", "breach", "IP", "intellectual property", "infringement", "third-party claim", "blanket", "one-sided", "defence", "hold harmless"]
+    },
+    {
+      "id": "msa_003",
+      "name": "IP Ownership",
+      "description": "Defines ownership of work product and deliverables created under the MSA. Standard position is company ownership; license-back is acceptable for custom development work.",
+      "requirementText": "The contract must specify that all work product, deliverables and intellectual property created by the Supplier specifically for the company under this Agreement vest in and are owned by the company (Customer), unless the work involves pre-existing or independently developed IP of the Supplier. For custom development work, a perpetual, royalty-free licence-back to the Supplier for its pre-existing IP incorporated in the deliverables is acceptable. The Supplier must not retain ownership of bespoke deliverables created solely for the company.",
+      "fallbackText": "All deliverables, work product and materials created by Supplier specifically for Customer under this Agreement ('Work Product') shall be considered works made for hire and shall be owned exclusively by Customer. To the extent that any Work Product incorporates Supplier's pre-existing intellectual property, Supplier grants Customer a perpetual, irrevocable, royalty-free, worldwide licence to use such pre-existing IP solely as incorporated in and necessary for the use of the Work Product. [Fallback for custom development: For custom development work, Supplier retains ownership of its pre-existing IP but grants Customer a perpetual, royalty-free licence to use the deliverables for Customer's internal business purposes.]",
+      "severity": "major",
+      "category": "general",
+      "keywords": ["intellectual property", "IP", "ownership", "work product", "deliverables", "works for hire", "license", "licence", "pre-existing IP", "custom development", "proprietary", "assignment"]
+    },
+    {
+      "id": "msa_004",
+      "name": "Payment Terms",
+      "description": "Specifies when invoices are due and payable. Standard is net 30 from invoice date; net 45 is acceptable for enterprise arrangements, but net 60 or longer is not.",
+      "requirementText": "Payment terms must be net 30 days from the date of invoice. For enterprise arrangements (contract value exceeding $500K per year), net 45 may be accepted. Payment terms longer than net 45 are not acceptable under any circumstances. The contract must specify the invoicing schedule, the currency of payment, and the consequences of late payment (interest on overdue amounts). The company must retain the right to dispute invoices in good faith without being deemed in breach.",
+      "fallbackText": "Customer shall pay undisputed invoices within [30] days of the invoice date. [Fallback for enterprise: Payment terms of up to net 45 days from invoice date are acceptable for enterprise agreements with annual contract value exceeding $500,000.] Invoices more than [30/45] days overdue shall accrue interest at the rate of [1.5% per month / the maximum rate permitted by law]. Customer may withhold payment of any amount that is subject to a bona fide dispute, provided Customer notifies Supplier in writing of the dispute within [15] business days of receipt of the invoice.",
+      "severity": "major",
+      "category": "financial",
+      "keywords": ["payment terms", "net 30", "net 45", "invoice", "due date", "payment", "overdue", "interest", "late payment", "billing", "payment schedule"]
+    },
+    {
+      "id": "msa_005",
+      "name": "Auto-Renewal",
+      "description": "Controls whether the agreement automatically renews at the end of each term. Must require at least 60 days written notice to cancel; silent auto-renewal is never acceptable.",
+      "requirementText": "If the agreement includes an auto-renewal provision, the party wishing to cancel must provide written notice at least 60 days before the end of the then-current term. Notice periods shorter than 30 days are not acceptable. Silent auto-renewal (where no notice is required) is never acceptable. The contract must clearly state the renewal term length, the notice window, and the method of giving notice. The parties must receive adequate opportunity to review and renegotiate terms before renewal.",
+      "fallbackText": "This Agreement shall automatically renew for successive [one-year] terms unless either party provides the other with written notice of non-renewal at least [60] days prior to the end of the then-current term. [Fallback minimum: Written notice of non-renewal must be provided at least [30] days prior to renewal — a notice period shorter than 30 days is not acceptable.] Auto-renewal shall not occur without an affirmative obligation on the renewing party to provide timely notice.",
+      "severity": "major",
+      "category": "termination",
+      "keywords": ["auto-renewal", "automatic renewal", "renewal", "notice period", "60 days", "30 days", "cancellation", "non-renewal", "opt-out", "silent renewal", "term"]
+    },
+    {
+      "id": "msa_006",
+      "name": "Termination for Convenience",
+      "description": "Either party's right to terminate without cause. Standard is 30 days notice; 60 days is the maximum acceptable. The company must not be locked in without a clean exit right.",
+      "requirementText": "Either party must have the right to terminate the Agreement for convenience, without cause, on written notice. The standard notice period is 30 days. A notice period of up to 60 days is acceptable. Any notice period longer than 60 days, or any provision that prevents or penalises termination for convenience (such as break fees, minimum commitment top-up payments or cure obligations not applicable to termination for convenience) is not acceptable. The company must always retain a clean exit right.",
+      "fallbackText": "Either party may terminate this Agreement for convenience upon [30] days' prior written notice to the other party. Termination for convenience shall not relieve Customer of its obligation to pay for services rendered prior to the effective date of termination. [Fallback: A notice period of up to 60 days for termination for convenience is acceptable. A notice period exceeding 60 days or any provision that restricts or penalises the right to terminate for convenience is not acceptable under any circumstances.]",
+      "severity": "major",
+      "category": "termination",
+      "keywords": ["termination for convenience", "terminate", "termination", "notice", "30 days", "60 days", "without cause", "exit right", "clean exit", "break", "convenience"]
+    },
+    {
+      "id": "msa_007",
+      "name": "SLA Credits",
+      "description": "Service level agreement credits for failure to meet uptime or performance targets. Credits must not exceed the monthly fee for the affected service; penalty clauses and consequential damages are not acceptable.",
+      "requirementText": "SLA credits for service failures must be: (a) limited to a credit against future invoices, not cash payments; (b) capped at the monthly fee attributable to the affected service for the month in which the failure occurred; and (c) treated as the Customer's sole and exclusive remedy for the relevant SLA breach, excluding rights of termination for persistent failure. The contract must not include penalty clauses (fixed monetary penalties above actual loss), consequential damage provisions triggered by SLA breach, or credits that exceed the monthly fee for the affected service.",
+      "fallbackText": "In the event Supplier fails to meet a Service Level in any given month, Customer shall be entitled to receive a credit against future invoices. The credit amount shall be calculated in accordance with Schedule [X] (SLA Credit Table) and shall in no event exceed the monthly fee paid for the affected Service in the month in which the failure occurred. SLA credits shall represent Customer's sole and exclusive financial remedy for the relevant Service Level failure. Supplier shall not be liable for penalty payments, consequential damages or additional compensation in connection with an SLA failure.",
+      "severity": "major",
+      "category": "operational",
+      "keywords": ["SLA", "service level", "service level agreement", "credits", "uptime", "availability", "performance", "penalty", "monthly fee", "remedy", "failure", "breach"]
+    },
+    {
+      "id": "msa_008",
+      "name": "Data Processing Agreement (DPA)",
+      "description": "Mandatory requirement for a DPA where any personal data is processed under the MSA. Non-negotiable where PII is involved; must include GDPR and CCPA standard clauses.",
+      "requirementText": "Where the Supplier will process personal data on behalf of the company in connection with the services, the MSA must include or incorporate by reference a Data Processing Agreement (DPA). This requirement is non-negotiable where any personal data (as defined under GDPR or CCPA) will be processed. The DPA must include: (a) the subject matter, duration, nature and purpose of processing; (b) the type of personal data and categories of data subjects; (c) the obligations and rights of the controller; (d) sub-processor restrictions and approval requirements; (e) technical and organisational security measures; (f) breach notification obligations (72-hour notification); and (g) GDPR Standard Contractual Clauses (SCCs) and/or CCPA service provider terms where applicable.",
+      "fallbackText": "Where Supplier processes personal data on behalf of Customer in connection with the services, the parties shall enter into a Data Processing Agreement ('DPA') in a form to be agreed, which shall be incorporated into and form part of this Agreement. The DPA shall comply with the requirements of the UK GDPR, EU GDPR and/or California Consumer Privacy Act (CCPA) as applicable. Processing of personal data shall not commence until the DPA has been executed. [This requirement is non-negotiable where any personal data is processed — the DPA must be in place before services commence.]",
+      "severity": "critical",
+      "category": "data_protection",
+      "keywords": ["DPA", "data processing agreement", "GDPR", "CCPA", "personal data", "PII", "data protection", "controller", "processor", "sub-processor", "data subject", "UK GDPR", "SCCs", "standard contractual clauses"]
+    },
+    {
+      "id": "msa_009",
+      "name": "Dispute Resolution",
+      "description": "The process for resolving disputes between the parties. Arbitration under AAA rules is preferred over litigation; the contract must not require litigation as the first step.",
+      "requirementText": "The dispute resolution mechanism must provide for binding arbitration as the primary method of resolving disputes (AAA Commercial Arbitration Rules or equivalent). The contract must not require litigation as the first or only mechanism. Mediation as a precursor to arbitration is acceptable. The arbitration must be conducted in English, in a neutral location, before a sole arbitrator (for claims under $500K) or a panel of three arbitrators (for claims of $500K or more). Escalation to senior management before formal proceedings is encouraged but must not be a condition precedent that unreasonably delays resolution.",
+      "fallbackText": "Any dispute arising out of or relating to this Agreement shall be finally resolved by binding arbitration administered by the American Arbitration Association ('AAA') under its Commercial Arbitration Rules. The arbitration shall be conducted in [City, State] in the English language before [one/three] arbitrator(s) appointed in accordance with the AAA rules. The award shall be final and binding on the parties. [Fallback: The parties shall first attempt to resolve any dispute through good-faith mediation before initiating arbitration. If mediation fails within [30] days, either party may initiate arbitration proceedings as described above.]",
+      "severity": "major",
+      "category": "governance",
+      "keywords": ["dispute resolution", "arbitration", "AAA", "mediation", "litigation", "dispute", "binding arbitration", "commercial arbitration rules", "escalation", "neutral", "arbitrator"]
+    }
+  ]
+}
