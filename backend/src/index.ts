@@ -4,12 +4,24 @@ import cors from 'cors';
 import uploadRouter from './routes/upload';
 import analyzeRouter from './routes/analyze';
 import playbooksRouter from './routes/playbooks';
+import salesforceRouter from './routes/salesforce';
+import geminiRouter from './routes/gemini';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
+const allowedOrigins = [
+  process.env.FRONTEND_URL || 'http://localhost:5173',
+  process.env.ADDIN_URL || 'https://localhost:3002',
+];
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    // Allow requests with no origin (e.g. curl, mobile apps)
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    callback(new Error(`CORS blocked: ${origin}`));
+  },
   credentials: true,
 }));
 
@@ -20,7 +32,7 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
-    hasApiKey: !!process.env.ANTHROPIC_API_KEY,
+    hasApiKey: !!process.env.GEMINI_API_KEY,
     timestamp: new Date().toISOString(),
   });
 });
@@ -28,6 +40,8 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/upload', uploadRouter);
 app.use('/api/analyze', analyzeRouter);
 app.use('/api/playbooks', playbooksRouter);
+app.use('/api/sf', salesforceRouter);
+app.use('/api/gemini', geminiRouter);
 
 // Global error handler
 app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
@@ -36,8 +50,9 @@ app.use((err: Error, _req: express.Request, res: express.Response, _next: expres
 });
 
 app.listen(PORT, () => {
-  console.log(`\n🚀 Contract Playbook API running at http://localhost:${PORT}`);
-  console.log(`   API Key: ${process.env.ANTHROPIC_API_KEY ? '✅ configured' : '❌ MISSING - set ANTHROPIC_API_KEY in .env'}`);
+  console.log(`\n🚀 CLM Playbook API running at http://localhost:${PORT}`);
+  console.log(`   Gemini AI: ${process.env.GEMINI_API_KEY ? '✅ configured' : '❌ MISSING - set GEMINI_API_KEY in backend/.env'}`);
+  console.log(`   Salesforce: SF_CLIENT_ID ${process.env.SF_CLIENT_ID ? '✅ configured' : '⚠️  not set (Word add-in login will fail)'}`);
   console.log(`   Docs: http://localhost:${PORT}/api/health\n`);
 });
 

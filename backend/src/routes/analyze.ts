@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { documentCache } from './upload';
 import { getPlaybookById } from '../services/playbookService';
-import { analyzeAllClauses } from '../services/claudeService';
+import { analyzeAllClauses } from '../services/geminiService';
 import { AnalysisReport, ClauseAnalysisResult, ProgressEvent } from '../types';
 import { v4 as uuidv4 } from 'uuid';
 

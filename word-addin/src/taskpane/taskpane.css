@@ -1,0 +1,227 @@
+/* CLM Word Add-in base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  color: #201f1e;
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tab navigation */
+.tab-bar {
+  display: flex;
+  border-bottom: 2px solid #e1dfdd;
+  background: #f3f2f1;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #605e5c;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tab-btn:hover {
+  color: #0078d4;
+}
+
+.tab-btn.active {
+  color: #0078d4;
+  border-bottom-color: #0078d4;
+  background: #ffffff;
+}
+
+/* Tab content panel */
+.tab-panel {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+/* Shared form styles */
+.field-group {
+  margin-bottom: 12px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #323130;
+  margin-bottom: 4px;
+}
+
+.field-input,
+.field-select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #a19f9d;
+  border-radius: 2px;
+  font-size: 13px;
+  color: #201f1e;
+  background: #ffffff;
+}
+
+.field-input:focus,
+.field-select:focus {
+  outline: none;
+  border-color: #0078d4;
+  box-shadow: 0 0 0 1px #0078d4;
+}
+
+/* Primary button */
+.btn-primary {
+  display: block;
+  width: 100%;
+  padding: 8px 16px;
+  background-color: #0078d4;
+  color: #ffffff;
+  border: none;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-primary:hover { background-color: #106ebe; }
+.btn-primary:disabled { background-color: #c8c6c4; cursor: not-allowed; }
+
+/* Secondary button */
+.btn-secondary {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #f3f2f1;
+  color: #201f1e;
+  border: 1px solid #8a8886;
+  border-radius: 2px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover { background-color: #e1dfdd; }
+
+/* Card / section box */
+.card {
+  border: 1px solid #e1dfdd;
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #faf9f8;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #201f1e;
+  margin-bottom: 6px;
+}
+
+/* Status / feedback messages */
+.status-ok   { color: #107c10; font-size: 12px; }
+.status-err  { color: #a4262c; font-size: 12px; }
+.status-info { color: #005a9e; font-size: 12px; }
+
+/* Clause list items */
+.clause-item {
+  border: 1px solid #e1dfdd;
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.clause-item:hover { background: #f3f2f1; }
+
+.clause-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: #201f1e;
+}
+
+.clause-meta {
+  font-size: 11px;
+  color: #605e5c;
+  margin: 2px 0;
+}
+
+.clause-preview {
+  font-size: 12px;
+  color: #323130;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Severity badges */
+.badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-critical { background: #fde7e9; color: #a4262c; }
+.badge-major    { background: #fff4ce; color: #7a4f00; }
+.badge-minor    { background: #dff6dd; color: #107c10; }
+
+/* Object browser list */
+.obj-list {
+  list-style: none;
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid #e1dfdd;
+  border-radius: 2px;
+}
+
+.obj-list li {
+  padding: 5px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f3f2f1;
+}
+
+.obj-list li:hover { background: #e1f0fa; }
+.obj-list li.selected { background: #deecf9; font-weight: 600; }
+
+/* Loading spinner */
+.spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.spinner::after {
+  content: '';
+  width: 24px;
+  height: 24px;
+  border: 3px solid #e1dfdd;
+  border-top-color: #0078d4;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

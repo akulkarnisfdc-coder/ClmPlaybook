@@ -1,0 +1,101 @@
+<template>
+    <lightning-card title="Clause Library" icon-name="standard:document">
+        <div class="slds-p-around_medium">
+            <!-- Search bar -->
+            <lightning-input
+                type="search"
+                label="Search clauses"
+                placeholder="Type to search..."
+                value={searchTerm}
+                onchange={handleSearchChange}
+                class="slds-m-bottom_small"
+            ></lightning-input>
+
+            <!-- Category filter -->
+            <lightning-combobox
+                label="Filter by Category"
+                value={selectedCategory}
+                placeholder="All Categories"
+                options={categoryOptions}
+                onchange={handleCategoryChange}
+                class="slds-m-bottom_medium"
+            ></lightning-combobox>
+
+            <!-- Loading spinner -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading clauses..." size="small"></lightning-spinner>
+            </template>
+
+            <!-- Clause list -->
+            <template if:false={isLoading}>
+                <template if:true={hasClauses}>
+                    <ul class="slds-list_dotted">
+                        <template for:each={clauses} for:item="clause">
+                            <li key={clause.Id} class="slds-item clause-item">
+                                <div class="slds-grid slds-gutters_small">
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <p class="slds-text-heading_small">{clause.Name}</p>
+                                        <p class="slds-text-body_small slds-text-color_weak">
+                                            {clause.Category__c}
+                                            <template if:true={clause.Is_Fallback__c}>
+                                                &nbsp;• Fallback
+                                            </template>
+                                        </p>
+                                        <p class="clause-preview slds-text-body_small slds-m-top_xx-small">
+                                            {clause.Clause_Text__c}
+                                        </p>
+                                    </div>
+                                    <div class="slds-col slds-size_4-of-12 slds-text-align_right">
+                                        <lightning-badge
+                                            label={clause.Severity__c}
+                                            class={clause.severityClass}
+                                        ></lightning-badge>
+                                        <lightning-button
+                                            label="View"
+                                            variant="base"
+                                            data-id={clause.Id}
+                                            onclick={handleViewClause}
+                                            class="slds-m-top_xx-small"
+                                        ></lightning-button>
+                                    </div>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                <template if:false={hasClauses}>
+                    <p class="slds-text-color_weak slds-text-align_center slds-p-around_medium">
+                        No clauses found. Try adjusting your search or filters.
+                    </p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+
+    <!-- Clause Detail Modal -->
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close" onclick={handleCloseModal}>
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                    </button>
+                    <h2 class="slds-text-heading_medium">{selectedClause.Name}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p class="slds-text-body_regular slds-m-bottom_medium">{selectedClause.Clause_Text__c}</p>
+                    <template if:true={fallbacks.length}>
+                        <h3 class="slds-text-heading_small slds-m-bottom_small">Fallback Variants</h3>
+                        <template for:each={fallbacks} for:item="fb">
+                            <div key={fb.Id} class="slds-box slds-m-bottom_small">
+                                <p class="slds-text-heading_x-small slds-m-bottom_xx-small">{fb.Name}</p>
+                                <p class="slds-text-body_small">{fb.Clause_Text__c}</p>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

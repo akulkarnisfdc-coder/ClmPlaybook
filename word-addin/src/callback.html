@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CLM Login Callback</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      height: 100vh; margin: 0; background: #f3f2f1;
+      flex-direction: column; gap: 12px;
+    }
+    .msg { color: #323130; font-size: 14px; }
+    .sub { color: #605e5c; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <p class="msg" id="msg">Completing sign-in…</p>
+  <p class="sub" id="sub">You may close this window.</p>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get('code');
+      var error = params.get('error');
+
+      if (code) {
+        // Post the auth code back to the task pane opener
+        if (window.opener) {
+          window.opener.postMessage({ code: code }, 'https://localhost:3002');
+          document.getElementById('msg').textContent = 'Sign-in successful!';
+          document.getElementById('sub').textContent = 'Returning to the add-in…';
+        } else {
+          document.getElementById('msg').textContent = 'Sign-in complete.';
+        }
+        // Auto-close after 1 second
+        setTimeout(function () { window.close(); }, 1000);
+      } else if (error) {
+        document.getElementById('msg').textContent = 'Sign-in failed: ' + (params.get('error_description') || error);
+        document.getElementById('msg').style.color = '#a4262c';
+        document.getElementById('sub').textContent = 'Please close this window and try again.';
+      } else {
+        document.getElementById('msg').textContent = 'No authorization code received.';
+      }
+    })();
+  </script>
+</body>
+</html>

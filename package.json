@@ -2,11 +2,17 @@
   "name": "contract-playbook",
   "version": "1.0.0",
   "private": true,
-  "workspaces": ["frontend", "backend"],
+  "workspaces": ["frontend", "backend", "word-addin"],
   "scripts": {
-    "dev": "concurrently \"npm run dev --workspace=backend\" \"npm run dev --workspace=frontend\"",
-    "build": "npm run build --workspace=backend && npm run build --workspace=frontend",
-    "install:all": "npm install && npm install --workspace=frontend && npm install --workspace=backend"
+    "dev": "concurrently --prefix-colors cyan,green,magenta \"npm:dev:backend\" \"npm:dev:frontend\" \"npm:dev:addin\"",
+    "dev:web": "concurrently --prefix-colors cyan,green \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:addin": "concurrently --prefix-colors cyan,magenta \"npm:dev:backend\" \"npm:dev:addin-only\"",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:addin-only": "npm run dev --workspace=word-addin",
+    "build": "npm run build --workspace=backend && npm run build --workspace=frontend && npm run build --workspace=word-addin",
+    "build:web": "npm run build --workspace=backend && npm run build --workspace=frontend",
+    "install:all": "npm install"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
